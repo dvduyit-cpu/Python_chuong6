@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chương 6 - File I/O và xử lý ngoại lệ - Bản chi tiết</title>
+<style>
+:root{
+  --b:#0b57d0;--b2:#eaf2ff;--ink:#1d2939;--muted:#667085;--line:#d9e2ef;
+  --bg:#f5f7fb;--green:#137333;--red:#b3261e;--amber:#c46b00
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px}
+header h1{margin:0;color:var(--b);font-size:22px} header p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:270px 1fr;gap:18px;padding:18px}
+nav{position:sticky;top:82px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;max-height:calc(100vh - 100px);overflow:auto}
+nav a{display:block;padding:7px 9px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:14px}
+nav a:hover{background:var(--b2);color:var(--b)}
+main section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+h2{color:var(--b);border-bottom:2px solid var(--b2);padding-bottom:8px}
+h3{color:#183b66;margin-top:24px} h4{color:#244b74}
+code{font-family:Consolas,monospace;background:#f2f4f7;padding:1px 4px;border-radius:4px}
+pre{background:#111827;color:#e5e7eb;padding:14px;border-radius:10px;overflow:auto;line-height:1.5}
+pre code{background:transparent;padding:0;color:inherit}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px;vertical-align:top} th{background:#f3f7fd;text-align:left}
+.note,.tip,.warn,.guide,.result,.why{padding:12px 14px;border-radius:10px;margin:12px 0}
+.note{background:#eef4ff;border-left:4px solid var(--b)}
+.tip{background:#eefbf2;border-left:4px solid var(--green)}
+.warn{background:#fff6e8;border-left:4px solid #f59e0b}
+.guide{background:#fffbe8;border-left:4px solid #d6a000}
+.result{background:#f8fafc;border:1px dashed #b8c5d6}
+.why{background:#f7f3ff;border-left:4px solid #7c3aed}
+.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:#fcfdff}
+.btn{border:0;background:var(--b);color:#fff;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+.answer{display:none;margin-top:10px}
+.badge{display:inline-block;background:var(--b2);color:var(--b);padding:4px 8px;border-radius:999px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav,header{position:static}}
+@media print{nav,.btn{display:none!important}.layout{display:block;max-width:none}main section{border:none}}
+</style>
+<script>
+function toggleAnswer(btn){
+  const a=btn.nextElementSibling;
+  const open=a.style.display==="block";
+  a.style.display=open?"none":"block";
+  btn.textContent=open?"Xem lời giải tham khảo":"Ẩn lời giải";
+}
+</script>
+</head>
+<body>
+<header>
+<h1>CHƯƠNG 6: FILE I/O VÀ XỬ LÝ NGOẠI LỆ</h1>
+<p>Thời lượng 8 giờ • Bản chi tiết phục vụ giảng dạy và tự học</p>
+</header>
+
+<div class="layout">
+<nav>
+<a href="#mt">1. Mục tiêu & định hướng</a>
+<a href="#khai-niem">2. Khái niệm File I/O</a>
+<a href="#open">3. open() và chế độ tệp</a>
+<a href="#doc">4. Đọc tệp</a>
+<a href="#ghi">5. Ghi tệp</a>
+<a href="#with">6. with open()</a>
+<a href="#pathlib">7. pathlib</a>
+<a href="#csv">8. CSV</a>
+<a href="#json">9. JSON</a>
+<a href="#exception">10. Ngoại lệ</a>
+<a href="#raise">11. raise</a>
+<a href="#else-finally">12. else/finally</a>
+<a href="#logging">13. logging</a>
+<a href="#tich-hop">14. Bài tích hợp</a>
+<a href="#cuoi-chuong">15. 10 bài cuối chương</a>
+</nav>
+
+<main>
+
+<section id="mt">
+<h2>1. Mục tiêu và định hướng học tập</h2>
+<p>Sau chương này, sinh viên không chỉ biết cú pháp mà phải hiểu <b>vì sao cần lưu dữ liệu ra tệp</b>, <b>vì sao chương trình cần xử lý lỗi</b>, và <b>cách làm cho chương trình ổn định hơn khi chạy thực tế</b>.</p>
+<ul>
+<li>Đọc và ghi tệp văn bản.</li>
+<li>Chọn đúng chế độ mở tệp.</li>
+<li>Sử dụng <code>with open()</code> để quản lý tệp an toàn.</li>
+<li>Làm việc với đường dẫn bằng <code>pathlib.Path</code>.</li>
+<li>Đọc/ghi dữ liệu bảng bằng CSV.</li>
+<li>Đọc/ghi cấu trúc dữ liệu bằng JSON.</li>
+<li>Xử lý lỗi với <code>try/except/else/finally</code>.</li>
+<li>Tạo lỗi có chủ đích bằng <code>raise</code>.</li>
+<li>Ghi nhật ký hoạt động bằng <code>logging</code>.</li>
+</ul>
+<div class="note"><b>Ứng dụng thực tế:</b> lưu danh sách sinh viên, bảng điểm, cấu hình phần mềm, nhật ký xử lý hồ sơ, kết quả khảo sát, dữ liệu lớp học, nhật ký lỗi hệ thống.</div>
+</section>
+
+<section id="khai-niem">
+<h2>2. File I/O là gì?</h2>
+<p><b>File I/O</b> là viết tắt của <b>File Input/Output</b>, nghĩa là chương trình <b>đọc dữ liệu từ tệp</b> hoặc <b>ghi dữ liệu ra tệp</b>.</p>
+
+<div class="two">
+<div class="note"><b>Input – nhập dữ liệu:</b><br>Chương trình đọc dữ liệu đã có trong tệp để xử lý.</div>
+<div class="tip"><b>Output – xuất dữ liệu:</b><br>Chương trình ghi kết quả xử lý ra tệp để lưu lại.</div>
+</div>
+
+<h3>2.1. Vì sao cần File I/O?</h3>
+<ul>
+<li>Dữ liệu trong biến sẽ mất khi chương trình kết thúc.</li>
+<li>Tệp giúp dữ liệu tồn tại lâu dài.</li>
+<li>Cho phép trao đổi dữ liệu giữa nhiều chương trình.</li>
+<li>Dễ sao lưu, chia sẻ, thống kê và kiểm tra lại.</li>
+</ul>
+
+<h3>2.2. Ví dụ thực tế</h3>
+<table>
+<tr><th>Tình huống</th><th>Tệp phù hợp</th></tr>
+<tr><td>Lưu ghi chú</td><td>TXT</td></tr>
+<tr><td>Lưu bảng điểm</td><td>CSV</td></tr>
+<tr><td>Lưu cấu hình chương trình</td><td>JSON</td></tr>
+<tr><td>Lưu nhật ký lỗi</td><td>LOG/TXT</td></tr>
+</table>
+</section>
+
+<section id="open">
+<h2>3. Mở tệp bằng open()</h2>
+
+<h3>3.1. Cú pháp</h3>
+<pre><code>tep = open("ten_tep.txt", "r", encoding="utf-8")</code></pre>
+
+<p>Giải thích:</p>
+<ul>
+<li><code>tep</code>: biến đại diện cho tệp đang mở.</li>
+<li><code>"ten_tep.txt"</code>: tên tệp hoặc đường dẫn.</li>
+<li><code>"r"</code>: chế độ đọc.</li>
+<li><code>encoding="utf-8"</code>: mã hóa Unicode để đọc tiếng Việt chính xác.</li>
+</ul>
+
+<h3>3.2. Các chế độ mở tệp</h3>
+<table>
+<tr><th>Chế độ</th><th>Ý nghĩa</th><th>Khi dùng</th><th>Rủi ro</th></tr>
+<tr><td><code>r</code></td><td>Read – đọc</td><td>Khi chỉ cần đọc nội dung</td><td>Lỗi nếu tệp không tồn tại</td></tr>
+<tr><td><code>w</code></td><td>Write – ghi mới</td><td>Tạo nội dung mới</td><td>Xóa nội dung cũ</td></tr>
+<tr><td><code>a</code></td><td>Append – ghi nối</td><td>Thêm nhật ký/dữ liệu mới</td><td>Dữ liệu cứ tăng dần</td></tr>
+<tr><td><code>x</code></td><td>Create – tạo mới</td><td>Muốn chắc chắn không ghi đè</td><td>Lỗi nếu tệp đã tồn tại</td></tr>
+</table>
+
+<h3>3.3. Lỗi thường gặp</h3>
+<div class="warn">
+<ul>
+<li>Quên <code>encoding="utf-8"</code> → có thể lỗi tiếng Việt.</li>
+<li>Dùng <code>w</code> nhầm → mất dữ liệu cũ.</li>
+<li>Đường dẫn sai → <code>FileNotFoundError</code>.</li>
+<li>Không có quyền ghi → <code>PermissionError</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="doc">
+<h2>4. Đọc tệp văn bản</h2>
+
+<h3>4.1. read() – đọc toàn bộ</h3>
+<pre><code>with open("ghichu.txt", "r", encoding="utf-8") as tep:
+    noi_dung = tep.read()
+
+print(noi_dung)</code></pre>
+
+<div class="why"><b>Khi dùng:</b> file nhỏ và muốn lấy toàn bộ nội dung một lần.</div>
+
+<h3>4.2. readline() – đọc một dòng</h3>
+<pre><code>with open("ghichu.txt", "r", encoding="utf-8") as tep:
+    dong_dau = tep.readline()
+
+print(dong_dau)</code></pre>
+
+<h3>4.3. readlines() – đọc thành danh sách dòng</h3>
+<pre><code>with open("ghichu.txt", "r", encoding="utf-8") as tep:
+    cac_dong = tep.readlines()
+
+print(cac_dong)</code></pre>
+
+<h3>4.4. Duyệt từng dòng</h3>
+<pre><code>with open("ghichu.txt", "r", encoding="utf-8") as tep:
+    for dong in tep:
+        print(dong.strip())</code></pre>
+
+<div class="tip">Duyệt từng dòng thích hợp với file lớn vì không cần nạp toàn bộ nội dung vào bộ nhớ.</div>
+
+<div class="exercise">
+<h4>Bài tập nhỏ: đếm số dòng</h4>
+<p>Đọc file <code>danhsach.txt</code> và đếm số dòng.</p>
+<div class="guide">Gợi ý: dùng biến đếm hoặc <code>readlines()</code> + <code>len()</code>.</div>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer">
+<pre><code>with open("danhsach.txt", "r", encoding="utf-8") as tep:
+    cac_dong = tep.readlines()
+
+print("Số dòng:", len(cac_dong))</code></pre>
+</div>
+</div>
+</section>
+
+<section id="ghi">
+<h2>5. Ghi dữ liệu vào tệp</h2>
+
+<h3>5.1. write()</h3>
+<pre><code>with open("ketqua.txt", "w", encoding="utf-8") as tep:
+    tep.write("Nguyễn Văn An\n")
+    tep.write("Điểm: 8.5\n")</code></pre>
+
+<h3>5.2. writelines()</h3>
+<pre><code>danh_sach = [
+    "Nguyễn Văn An\n",
+    "Trần Thị Bình\n",
+    "Lê Minh Cường\n"
+]
+
+with open("sinhvien.txt", "w", encoding="utf-8") as tep:
+    tep.writelines(danh_sach)</code></pre>
+
+<h3>5.3. Ghi nối tiếp bằng a</h3>
+<pre><code>with open("nhatky.txt", "a", encoding="utf-8") as tep:
+    tep.write("Sinh viên đã đăng nhập.\n")</code></pre>
+
+<div class="why"><b>Vì sao dùng <code>a</code>?</b> Nhật ký và lịch sử thường cần giữ dữ liệu cũ, chỉ thêm dữ liệu mới ở cuối.</div>
+</section>
+
+<section id="with">
+<h2>6. with open() – context manager</h2>
+<p><b>Context manager</b> là cơ chế giúp Python quản lý tài nguyên tự động.</p>
+
+<h3>6.1. Không dùng with</h3>
+<pre><code>tep = open("data.txt", "r", encoding="utf-8")
+noi_dung = tep.read()
+tep.close()</code></pre>
+
+<h3>6.2. Dùng with</h3>
+<pre><code>with open("data.txt", "r", encoding="utf-8") as tep:
+    noi_dung = tep.read()
+
+print(noi_dung)</code></pre>
+
+<div class="tip"><b>Ưu điểm:</b> Python tự đóng tệp khi ra khỏi khối <code>with</code>, kể cả khi lỗi xảy ra.</div>
+
+<h3>6.3. Khi nào nên dùng?</h3>
+<p>Gần như mọi trường hợp đọc/ghi tệp trong Python cơ bản đều nên dùng <code>with open()</code>.</p>
+</section>
+
+<section id="pathlib">
+<h2>7. pathlib – quản lý đường dẫn</h2>
+
+<p><code>pathlib</code> giúp thao tác đường dẫn dễ đọc hơn so với nối chuỗi thủ công.</p>
+
+<h3>7.1. Tạo đường dẫn</h3>
+<pre><code>from pathlib import Path
+
+duong_dan = Path("du_lieu") / "sinhvien.txt"
+
+print(duong_dan)</code></pre>
+
+<h3>7.2. Kiểm tra tồn tại</h3>
+<pre><code>from pathlib import Path
+
+duong_dan = Path("sinhvien.txt")
+
+print(duong_dan.exists())
+print(duong_dan.is_file())
+print(duong_dan.is_dir())</code></pre>
+
+<h3>7.3. Lấy tên, phần mở rộng, thư mục cha</h3>
+<pre><code>from pathlib import Path
+
+tep = Path("du_lieu/sinhvien.csv")
+
+print("Tên file:", tep.name)
+print("Phần mở rộng:", tep.suffix)
+print("Tên không đuôi:", tep.stem)
+print("Thư mục cha:", tep.parent)</code></pre>
+
+<h3>7.4. Tạo thư mục</h3>
+<pre><code>from pathlib import Path
+
+thu_muc = Path("du_lieu")
+
+thu_muc.mkdir(
+    parents=True,
+    exist_ok=True
+)</code></pre>
+
+<h3>7.5. Duyệt thư mục</h3>
+<pre><code>from pathlib import Path
+
+for muc in Path(".").iterdir():
+    print(muc)</code></pre>
+
+<h3>7.6. Tìm theo mẫu glob()</h3>
+<pre><code>from pathlib import Path
+
+for tep in Path(".").glob("*.txt"):
+    print(tep)</code></pre>
+
+<div class="exercise">
+<h4>Bài tập nhỏ: tìm file CSV</h4>
+<p>Liệt kê tất cả file <code>.csv</code> trong thư mục hiện tại.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>from pathlib import Path
+
+for tep in Path(".").glob("*.csv"):
+    print(tep)</code></pre></div>
+</div>
+</section>
+
+<section id="csv">
+<h2>8. Định dạng CSV</h2>
+
+<h3>8.1. CSV là gì?</h3>
+<p>CSV là dạng dữ liệu bảng, mỗi dòng là một bản ghi và các cột được phân tách bởi ký tự phân cách.</p>
+
+<h3>8.2. Ghi bằng csv.writer()</h3>
+<pre><code>import csv
+
+with open(
+    "sinhvien.csv",
+    "w",
+    newline="",
+    encoding="utf-8-sig"
+) as tep:
+
+    ghi = csv.writer(tep)
+
+    ghi.writerow(["Mã SV", "Họ tên", "Điểm"])
+    ghi.writerow(["SV001", "Nguyễn Văn An", 8.5])
+    ghi.writerow(["SV002", "Trần Thị Bình", 7.0])</code></pre>
+
+<p><code>newline=""</code> giúp hạn chế dòng trống thừa khi ghi CSV trên Windows.</p>
+<p><code>utf-8-sig</code> hữu ích khi mở CSV bằng Excel để hiển thị tiếng Việt tốt hơn.</p>
+
+<h3>8.3. writerows()</h3>
+<pre><code>import csv
+
+du_lieu = [
+    ["SV001", "Nguyễn Văn An", 8.5],
+    ["SV002", "Trần Thị Bình", 7.0],
+    ["SV003", "Lê Minh Cường", 9.0]
+]
+
+with open("sinhvien.csv", "w", newline="", encoding="utf-8-sig") as tep:
+    ghi = csv.writer(tep)
+
+    ghi.writerow(["Mã SV", "Họ tên", "Điểm"])
+    ghi.writerows(du_lieu)</code></pre>
+
+<h3>8.4. Đọc bằng csv.reader()</h3>
+<pre><code>import csv
+
+with open("sinhvien.csv", "r", encoding="utf-8-sig") as tep:
+    doc = csv.reader(tep)
+
+    for dong in doc:
+        print(dong)</code></pre>
+
+<h3>8.5. DictReader</h3>
+<pre><code>import csv
+
+with open("sinhvien.csv", "r", encoding="utf-8-sig") as tep:
+    doc = csv.DictReader(tep)
+
+    for sinh_vien in doc:
+        print(
+            sinh_vien["Họ tên"],
+            sinh_vien["Điểm"]
+        )</code></pre>
+
+<div class="why"><b>Khi nào dùng DictReader?</b> Khi file có hàng tiêu đề và muốn truy cập dữ liệu theo tên cột thay vì vị trí cột.</div>
+</section>
+
+<section id="json">
+<h2>9. Định dạng JSON</h2>
+
+<h3>9.1. JSON phù hợp với dữ liệu nào?</h3>
+<ul>
+<li>Dictionary.</li>
+<li>List.</li>
+<li>Dữ liệu lồng nhau.</li>
+<li>Cấu hình phần mềm.</li>
+<li>Trao đổi dữ liệu giữa ứng dụng/web API.</li>
+</ul>
+
+<h3>9.2. Ghi JSON</h3>
+<pre><code>import json
+
+sinh_vien = {
+    "ma_sv": "SV001",
+    "ho_ten": "Nguyễn Văn An",
+    "diem": [7.5, 8.0, 9.0]
+}
+
+with open("sinhvien.json", "w", encoding="utf-8") as tep:
+    json.dump(
+        sinh_vien,
+        tep,
+        ensure_ascii=False,
+        indent=4
+    )</code></pre>
+
+<h3>9.3. Đọc JSON</h3>
+<pre><code>import json
+
+with open("sinhvien.json", "r", encoding="utf-8") as tep:
+    sinh_vien = json.load(tep)
+
+print(sinh_vien["ho_ten"])
+print(sinh_vien["diem"])</code></pre>
+
+<h3>9.4. dump/load và dumps/loads</h3>
+<table>
+<tr><th>Hàm</th><th>Dữ liệu vào</th><th>Kết quả</th></tr>
+<tr><td><code>dump()</code></td><td>Python object</td><td>Ghi vào file JSON</td></tr>
+<tr><td><code>load()</code></td><td>File JSON</td><td>Python object</td></tr>
+<tr><td><code>dumps()</code></td><td>Python object</td><td>Chuỗi JSON</td></tr>
+<tr><td><code>loads()</code></td><td>Chuỗi JSON</td><td>Python object</td></tr>
+</table>
+</section>
+
+<section id="exception">
+<h2>10. Xử lý ngoại lệ</h2>
+
+<h3>10.1. Ngoại lệ là gì?</h3>
+<p>Ngoại lệ là lỗi xảy ra trong lúc chương trình đang chạy. Nếu không xử lý, chương trình có thể dừng đột ngột.</p>
+
+<h3>10.2. Các ngoại lệ thường gặp</h3>
+<table>
+<tr><th>Ngoại lệ</th><th>Ví dụ</th></tr>
+<tr><td>ValueError</td><td><code>int("abc")</code></td></tr>
+<tr><td>ZeroDivisionError</td><td><code>10 / 0</code></td></tr>
+<tr><td>FileNotFoundError</td><td>Mở file không tồn tại</td></tr>
+<tr><td>PermissionError</td><td>Không có quyền đọc/ghi</td></tr>
+<tr><td>KeyError</td><td>Truy cập khóa dict không có</td></tr>
+<tr><td>IndexError</td><td>Chỉ số list vượt phạm vi</td></tr>
+<tr><td>TypeError</td><td>Thao tác sai kiểu dữ liệu</td></tr>
+</table>
+
+<h3>10.3. try/except</h3>
+<pre><code>try:
+    so = int(input("Nhập số nguyên: "))
+    print("Bạn nhập:", so)
+
+except ValueError:
+    print("Dữ liệu không hợp lệ.")</code></pre>
+
+<h3>10.4. Nhiều except</h3>
+<pre><code>try:
+    a = int(input("Nhập a: "))
+    b = int(input("Nhập b: "))
+
+    ket_qua = a / b
+    print("Kết quả:", ket_qua)
+
+except ValueError:
+    print("Phải nhập số nguyên.")
+
+except ZeroDivisionError:
+    print("Không thể chia cho 0.")</code></pre>
+
+<h3>10.5. Bắt đối tượng lỗi</h3>
+<pre><code>try:
+    so = int(input("Nhập số: "))
+
+except ValueError as loi:
+    print("Chi tiết lỗi:", loi)</code></pre>
+
+<div class="warn"><b>Không nên:</b> dùng <code>except:</code> quá rộng nếu chưa cần thiết, vì có thể che mất lỗi thật.</div>
+</section>
+
+<section id="raise">
+<h2>11. raise – chủ động tạo ngoại lệ</h2>
+
+<p><code>raise</code> dùng khi dữ liệu hợp lệ về kiểu nhưng không hợp lệ về nghiệp vụ.</p>
+
+<pre><code>def kiem_tra_diem(diem):
+    if diem < 0 or diem > 10:
+        raise ValueError(
+            "Điểm phải nằm trong khoảng 0 đến 10."
+        )
+
+    return diem</code></pre>
+
+<div class="why"><b>Ví dụ:</b> số 15 vẫn là số hợp lệ đối với Python, nhưng là điểm không hợp lệ theo quy định 0–10. Vì vậy ta dùng <code>raise</code>.</div>
+
+<h3>11.1. Kết hợp try/except</h3>
+<pre><code>try:
+    diem = float(input("Nhập điểm: "))
+
+    kiem_tra_diem(diem)
+
+    print("Điểm hợp lệ:", diem)
+
+except ValueError as loi:
+    print("Lỗi:", loi)</code></pre>
+</section>
+
+<section id="else-finally">
+<h2>12. else và finally</h2>
+
+<h3>12.1. else</h3>
+<p>Khối <code>else</code> chạy khi <code>try</code> không phát sinh lỗi.</p>
+
+<h3>12.2. finally</h3>
+<p>Khối <code>finally</code> luôn chạy, dù có lỗi hay không.</p>
+
+<pre><code>try:
+    tep = open(
+        "data.txt",
+        "r",
+        encoding="utf-8"
+    )
+
+except FileNotFoundError:
+    print("Không tìm thấy file.")
+
+else:
+    print(tep.read())
+
+finally:
+    print("Kết thúc thao tác.")</code></pre>
+
+<h3>12.3. Quy trình dễ nhớ</h3>
+<pre><code>try:
+    # thử chạy
+
+except:
+    # xử lý lỗi
+
+else:
+    # chạy nếu không lỗi
+
+finally:
+    # luôn chạy</code></pre>
+</section>
+
+<section id="logging">
+<h2>13. logging – ghi nhật ký chương trình</h2>
+
+<h3>13.1. Vì sao không chỉ dùng print()?</h3>
+<p><code>print()</code> phù hợp hiển thị cho người dùng. <code>logging</code> phù hợp lưu lịch sử để quản trị viên/giảng viên/lập trình viên kiểm tra sau.</p>
+
+<h3>13.2. Các mức log</h3>
+<table>
+<tr><th>Mức</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+<tr><td>DEBUG</td><td>Thông tin chi tiết</td><td>Giá trị biến khi kiểm thử</td></tr>
+<tr><td>INFO</td><td>Hoạt động bình thường</td><td>Đăng nhập thành công</td></tr>
+<tr><td>WARNING</td><td>Cảnh báo</td><td>Dữ liệu gần vượt giới hạn</td></tr>
+<tr><td>ERROR</td><td>Lỗi</td><td>Không ghi được file</td></tr>
+<tr><td>CRITICAL</td><td>Lỗi nghiêm trọng</td><td>Hệ thống không thể tiếp tục</td></tr>
+</table>
+
+<h3>13.3. basicConfig()</h3>
+<pre><code>import logging
+
+logging.basicConfig(
+    filename="chuong_trinh.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)</code></pre>
+
+<h3>13.4. Ghi các mức log</h3>
+<pre><code>logging.debug("Đây là DEBUG")
+logging.info("Chương trình bắt đầu")
+logging.warning("Có cảnh báo")
+logging.error("Có lỗi")
+logging.critical("Lỗi nghiêm trọng")</code></pre>
+
+<h3>13.5. Logging kết hợp xử lý lỗi</h3>
+<pre><code>import logging
+
+logging.basicConfig(
+    filename="loi.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)
+
+try:
+    so = int(input("Nhập số nguyên: "))
+
+    logging.info(
+        f"Người dùng nhập số: {so}"
+    )
+
+except ValueError:
+    logging.error(
+        "Người dùng nhập sai kiểu dữ liệu."
+    )
+
+    print("Dữ liệu không hợp lệ.")</code></pre>
+</section>
+
+<section id="tich-hop">
+<h2>14. Bài thực hành tích hợp</h2>
+<p><b>Đề:</b> xây dựng chương trình lưu điểm sinh viên vào CSV, kiểm tra dữ liệu và ghi log.</p>
+
+<h3>Yêu cầu</h3>
+<ol>
+<li>Nhập mã sinh viên.</li>
+<li>Nhập họ tên.</li>
+<li>Nhập điểm.</li>
+<li>Điểm phải từ 0 đến 10.</li>
+<li>Lưu vào <code>diem.csv</code>.</li>
+<li>Ghi log khi thành công hoặc lỗi.</li>
+</ol>
+
+<pre><code>import csv
+import logging
+
+logging.basicConfig(
+    filename="diem.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)
+
+try:
+    ma_sv = input("Mã sinh viên: ").strip()
+    ho_ten = input("Họ tên: ").strip()
+    diem = float(input("Điểm: "))
+
+    if diem < 0 or diem > 10:
+        raise ValueError(
+            "Điểm phải từ 0 đến 10."
+        )
+
+    with open(
+        "diem.csv",
+        "a",
+        newline="",
+        encoding="utf-8-sig"
+    ) as tep:
+
+        ghi = csv.writer(tep)
+        ghi.writerow(
+            [ma_sv, ho_ten, diem]
+        )
+
+    logging.info(
+        f"Đã thêm sinh viên {ma_sv}"
+    )
+
+    print("Đã lưu dữ liệu.")
+
+except ValueError as loi:
+    logging.error(
+        f"Lỗi dữ liệu: {loi}"
+    )
+
+    print("Không thể lưu:", loi)
+
+except PermissionError:
+    logging.error(
+        "Không có quyền ghi file."
+    )
+
+    print("Không thể ghi tệp.")</code></pre>
+</section>
+
+<section id="cuoi-chuong">
+<h2>15. 10 bài tập cuối chương</h2>
+
+<div class="exercise"><h3>Bài 1. Ghi tệp văn bản</h3>
+<p>Nhập họ tên, lớp, điểm và ghi vào <code>thongtin.txt</code>.</p>
+<div class="guide">Hướng dẫn: dùng <code>with open()</code>, chế độ <code>w</code>, mỗi thông tin một dòng.</div>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>ho_ten = input("Họ tên: ")
+lop = input("Lớp: ")
+diem = input("Điểm: ")
+
+with open("thongtin.txt", "w", encoding="utf-8") as tep:
+    tep.write(f"Họ tên: {ho_ten}\n")
+    tep.write(f"Lớp: {lop}\n")
+    tep.write(f"Điểm: {diem}\n")</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 2. Đọc và đếm dòng</h3>
+<p>Đọc file <code>thongtin.txt</code>, in từng dòng và đếm số dòng.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>with open("thongtin.txt", "r", encoding="utf-8") as tep:
+    cac_dong = tep.readlines()
+
+for dong in cac_dong:
+    print(dong.strip())
+
+print("Số dòng:", len(cac_dong))</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 3. Kiểm tra tệp bằng pathlib</h3>
+<p>Nhập tên file. Cho biết file có tồn tại không, tên file, phần mở rộng và thư mục cha.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>from pathlib import Path
+
+ten_file = input("Tên file: ").strip()
+tep = Path(ten_file)
+
+print("Tồn tại:", tep.exists())
+print("Tên:", tep.name)
+print("Phần mở rộng:", tep.suffix)
+print("Thư mục cha:", tep.parent)</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 4. Liệt kê tệp theo phần mở rộng</h3>
+<p>Liệt kê tất cả file <code>.txt</code> và <code>.csv</code> trong thư mục hiện tại.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>from pathlib import Path
+
+for tep in Path(".").glob("*.txt"):
+    print(tep)
+
+for tep in Path(".").glob("*.csv"):
+    print(tep)</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 5. Ghi danh sách sinh viên vào CSV</h3>
+<p>Tạo file <code>sinhvien.csv</code> có tiêu đề và ít nhất 3 sinh viên.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>import csv
+
+du_lieu = [
+    ["SV001", "Nguyễn Văn An", 8.5],
+    ["SV002", "Trần Thị Bình", 7.0],
+    ["SV003", "Lê Minh Cường", 9.0]
+]
+
+with open(
+    "sinhvien.csv",
+    "w",
+    newline="",
+    encoding="utf-8-sig"
+) as tep:
+
+    ghi = csv.writer(tep)
+    ghi.writerow(["Mã SV", "Họ tên", "Điểm"])
+    ghi.writerows(du_lieu)</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 6. Đọc CSV và tính trung bình</h3>
+<p>Đọc <code>sinhvien.csv</code>, in họ tên + điểm và tính điểm trung bình cả lớp.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>import csv
+
+tong = 0
+so_luong = 0
+
+with open(
+    "sinhvien.csv",
+    "r",
+    encoding="utf-8-sig"
+) as tep:
+
+    doc = csv.DictReader(tep)
+
+    for sinh_vien in doc:
+        diem = float(
+            sinh_vien["Điểm"]
+        )
+
+        print(
+            sinh_vien["Họ tên"],
+            diem
+        )
+
+        tong += diem
+        so_luong += 1
+
+if so_luong > 0:
+    print(
+        "Điểm trung bình:",
+        tong / so_luong
+    )</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 7. JSON cấu hình</h3>
+<p>Lưu thông tin ứng dụng vào JSON, sau đó đọc lại và in từng trường.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>import json
+
+cau_hinh = {
+    "ten": "Quản lý điểm",
+    "phien_ban": "1.0",
+    "ngon_ngu": "vi"
+}
+
+with open(
+    "config.json",
+    "w",
+    encoding="utf-8"
+) as tep:
+    json.dump(
+        cau_hinh,
+        tep,
+        ensure_ascii=False,
+        indent=4
+    )
+
+with open(
+    "config.json",
+    "r",
+    encoding="utf-8"
+) as tep:
+    du_lieu = json.load(tep)
+
+for khoa, gia_tri in du_lieu.items():
+    print(khoa, ":", gia_tri)</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 8. Xử lý nhiều loại lỗi</h3>
+<p>Nhập hai số và thực hiện phép chia. Bắt lỗi nhập sai kiểu và chia cho 0.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>try:
+    a = float(input("Nhập a: "))
+    b = float(input("Nhập b: "))
+
+    print("Kết quả:", a / b)
+
+except ValueError:
+    print("Phải nhập số.")
+
+except ZeroDivisionError:
+    print("Không thể chia cho 0.")</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 9. raise kiểm tra dữ liệu</h3>
+<p>Nhập tuổi. Tuổi phải từ 0 đến 120. Nếu ngoài khoảng, chủ động phát sinh <code>ValueError</code>.</p>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>try:
+    tuoi = int(input("Nhập tuổi: "))
+
+    if tuoi < 0 or tuoi > 120:
+        raise ValueError(
+            "Tuổi phải từ 0 đến 120."
+        )
+
+    print("Tuổi hợp lệ:", tuoi)
+
+except ValueError as loi:
+    print("Lỗi:", loi)</code></pre></div></div>
+
+<div class="exercise"><h3>Bài 10. Quản lý sinh viên có logging</h3>
+<p>Xây dựng chương trình nhập mã SV, họ tên, điểm; kiểm tra dữ liệu; lưu CSV; ghi log thành công/lỗi.</p>
+<div class="guide">Bắt buộc: <code>csv</code>, <code>try/except</code>, <code>raise</code>, <code>logging</code>, <code>with open()</code>.</div>
+<button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
+<div class="answer"><pre><code>import csv
+import logging
+
+logging.basicConfig(
+    filename="quanly.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    encoding="utf-8"
+)
+
+try:
+    ma_sv = input("Mã SV: ").strip()
+    ho_ten = input("Họ tên: ").strip()
+    diem = float(input("Điểm: "))
+
+    if not ma_sv:
+        raise ValueError(
+            "Mã sinh viên không được để trống."
+        )
+
+    if diem < 0 or diem > 10:
+        raise ValueError(
+            "Điểm phải từ 0 đến 10."
+        )
+
+    with open(
+        "sinhvien.csv",
+        "a",
+        newline="",
+        encoding="utf-8-sig"
+    ) as tep:
+
+        ghi = csv.writer(tep)
+        ghi.writerow(
+            [ma_sv, ho_ten, diem]
+        )
+
+    logging.info(
+        f"Thêm thành công: {ma_sv}"
+    )
+
+    print("Đã lưu sinh viên.")
+
+except ValueError as loi:
+    logging.error(
+        f"Lỗi dữ liệu: {loi}"
+    )
+
+    print("Lỗi:", loi)
+
+except PermissionError:
+    logging.error(
+        "Không có quyền ghi tệp."
+    )
+
+    print("Không thể ghi tệp.")</code></pre></div></div>
+
+<div class="note">
+<b>Gợi ý phân bổ 8 giờ:</b><br>
+Tiết 1–2: File I/O, open(), read/write, with open().<br>
+Tiết 3: pathlib và bài tập đường dẫn.<br>
+Tiết 4–5: CSV, JSON và bài thực hành dữ liệu.<br>
+Tiết 6: try/except, nhiều loại ngoại lệ, raise.<br>
+Tiết 7: else/finally và logging.<br>
+Tiết 8: bài tích hợp + bài tập cuối chương.
+</div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
