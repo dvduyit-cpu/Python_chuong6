@@ -196,6 +196,177 @@ print(cac_dong)</code></pre>
 print("Số dòng:", len(cac_dong))</code></pre>
 </div>
 </div>
+
+<div class="exercise">
+<h4>HƯỚNG DẪN CÁCH CHẠY BÀI TẬP ĐỌC TỆP TRONG VS CODE</h4>
+
+<div class="note">
+<b>Mục tiêu:</b> giúp sinh viên hiểu rõ file Python và file dữ liệu phải được đặt đúng vị trí thì chương trình mới đọc được.
+</div>
+
+<h4>Bước 1. Tạo thư mục thực hành</h4>
+<p>Tạo một thư mục mới, ví dụ:</p>
+<pre>CHUONG_6</pre>
+
+<h4>Bước 2. Tạo hai file trong cùng thư mục</h4>
+<pre>CHUONG_6/
+├── bai_doc_file.py
+└── danhsach.txt</pre>
+
+<p>Hai file phải nằm <b>cùng thư mục</b> nếu trong code chỉ ghi:</p>
+
+<pre><code>open("danhsach.txt", "r", encoding="utf-8")</code></pre>
+
+<h4>Bước 3. Nhập dữ liệu vào file danhsach.txt</h4>
+<p>Mở file <code>danhsach.txt</code> và nhập:</p>
+
+<pre>Nguyễn Văn An
+Trần Thị Bình
+Lê Minh Cường
+Phạm Minh Tuấn</pre>
+
+<p>File trên có <b>4 dòng dữ liệu</b>.</p>
+
+<h4>Bước 4. Viết chương trình Python</h4>
+<p>Mở file <code>bai_doc_file.py</code> và nhập:</p>
+
+<pre><code># Mở file danhsach.txt ở chế độ đọc
+with open("danhsach.txt", "r", encoding="utf-8") as tep:
+
+    # readlines() = đọc toàn bộ các dòng
+    # Kết quả trả về là một list
+    cac_dong = tep.readlines()
+
+# len() = đếm số phần tử trong list
+# Mỗi dòng của file tương ứng một phần tử
+print("Số dòng:", len(cac_dong))</code></pre>
+
+<h4>Bước 5. Mở Terminal trong VS Code</h4>
+<p>Chọn:</p>
+
+<pre>Terminal → New Terminal</pre>
+
+<p>Kiểm tra Terminal đang đứng tại thư mục <code>CHUONG_6</code>.</p>
+
+<h4>Bước 6. Chạy chương trình</h4>
+<p>Gõ:</p>
+
+<pre>python bai_doc_file.py</pre>
+
+<p>Nếu máy sử dụng lệnh <code>py</code> thì chạy:</p>
+
+<pre>py bai_doc_file.py</pre>
+
+<h4>Bước 7. Xem kết quả</h4>
+
+<div class="result">
+<b>Kết quả mong đợi:</b>
+<pre>Số dòng: 4</pre>
+</div>
+
+<h4>Giải thích vì sao kết quả bằng 4</h4>
+
+<p><code>readlines()</code> sẽ đọc file:</p>
+
+<pre>Nguyễn Văn An
+Trần Thị Bình
+Lê Minh Cường
+Phạm Minh Tuấn</pre>
+
+<p>thành một list gần giống:</p>
+
+<pre><code>[
+    "Nguyễn Văn An\n",
+    "Trần Thị Bình\n",
+    "Lê Minh Cường\n",
+    "Phạm Minh Tuấn\n"
+]</code></pre>
+
+<p>List có 4 phần tử, nên:</p>
+
+<pre><code>len(cac_dong)</code></pre>
+
+<p>cho kết quả:</p>
+
+<pre>4</pre>
+
+<h4>Phiên bản vừa đọc vừa hiển thị từng dòng</h4>
+
+<pre><code>with open("danhsach.txt", "r", encoding="utf-8") as tep:
+    cac_dong = tep.readlines()
+
+for dong in cac_dong:
+    # strip() = bỏ ký tự xuống dòng và khoảng trắng đầu/cuối
+    print(dong.strip())
+
+print("Số dòng:", len(cac_dong))</code></pre>
+
+<div class="result">
+<b>Kết quả:</b>
+<pre>Nguyễn Văn An
+Trần Thị Bình
+Lê Minh Cường
+Phạm Minh Tuấn
+Số dòng: 4</pre>
+</div>
+
+<h4>Lỗi thường gặp: FileNotFoundError</h4>
+
+<p>Nếu chương trình báo:</p>
+
+<pre>FileNotFoundError: [Errno 2] No such file or directory: 'danhsach.txt'</pre>
+
+<p>thì thường do một trong các nguyên nhân:</p>
+
+<ul>
+<li>Chưa tạo file <code>danhsach.txt</code>.</li>
+<li>Gõ sai tên file.</li>
+<li>File dữ liệu nằm ở thư mục khác.</li>
+<li>Terminal đang chạy ở thư mục khác với file Python.</li>
+</ul>
+
+<div class="warn">
+<b>Cấu trúc đúng:</b>
+<pre>CHUONG_6/
+├── bai_doc_file.py
+└── danhsach.txt</pre>
+
+<b>Cấu trúc dễ gây lỗi:</b>
+<pre>CHUONG_6/
+└── bai_doc_file.py
+
+Desktop/
+└── danhsach.txt</pre>
+</div>
+
+<h4>Cách để chương trình tự tạo file mẫu trước khi đọc</h4>
+
+<pre><code># Bước 1: tạo file dữ liệu mẫu
+with open("danhsach.txt", "w", encoding="utf-8") as tep:
+    tep.write("Nguyễn Văn An\n")
+    tep.write("Trần Thị Bình\n")
+    tep.write("Lê Minh Cường\n")
+    tep.write("Phạm Minh Tuấn\n")
+
+# Bước 2: đọc lại file
+with open("danhsach.txt", "r", encoding="utf-8") as tep:
+    cac_dong = tep.readlines()
+
+# Bước 3: đếm số dòng
+print("Số dòng:", len(cac_dong))</code></pre>
+
+<div class="tip">
+<b>Quy trình sinh viên nên nhớ:</b>
+<ol>
+<li>Tạo file dữ liệu.</li>
+<li>Kiểm tra file nằm đúng thư mục.</li>
+<li>Viết code đọc file.</li>
+<li>Chạy chương trình.</li>
+<li>Kiểm tra kết quả.</li>
+<li>Thử đổi tên/xóa file để quan sát lỗi.</li>
+</ol>
+</div>
+</div>
 </section>
 
 <section id="ghi">
@@ -664,8 +835,55 @@ except PermissionError:
 <section id="cuoi-chuong">
 <h2>15. 10 bài tập cuối chương</h2>
 
+<div class="note">
+<b>Cách thực hành chung cho tất cả bài:</b>
+<ol>
+<li>Tạo một thư mục riêng, ví dụ <code>CHUONG_6</code>.</li>
+<li>Mỗi bài tạo một file Python riêng: <code>bai01.py</code>, <code>bai02.py</code>, ...</li>
+<li>Nếu bài cần file dữ liệu, hãy đặt file dữ liệu cùng thư mục với file Python.</li>
+<li>Mở Terminal trong VS Code và chạy: <code>python bai01.py</code>. Nếu máy dùng lệnh <code>py</code> thì chạy <code>py bai01.py</code>.</li>
+<li>Không mở lời giải ngay. Hãy làm theo phần <b>Hướng dẫn từng bước</b> trước.</li>
+<li>Sau khi chạy, đối chiếu với <b>Kết quả mong đợi</b>.</li>
+<li>Nếu chương trình lỗi, đọc phần <b>Lỗi thường gặp</b>, sửa lại rồi chạy lại.</li>
+</ol>
+</div>
+
 <div class="exercise"><h3>Bài 1. Ghi tệp văn bản</h3>
 <p>Nhập họ tên, lớp, điểm và ghi vào <code>thongtin.txt</code>.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> biết dùng <code>input()</code>, <code>with open()</code>, <code>write()</code> và chế độ <code>w</code>.<br><br>
+<b>Chuẩn bị:</b>
+<ul>
+<li>Tạo file <code>bai01.py</code>.</li>
+<li>Không cần tạo trước <code>thongtin.txt</code>; chương trình sẽ tự tạo.</li>
+</ul>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Dùng <code>input()</code> để nhập họ tên.</li>
+<li>Tiếp tục nhập lớp và điểm.</li>
+<li>Mở file <code>thongtin.txt</code> bằng chế độ <code>w</code>.</li>
+<li>Dùng <code>write()</code> ghi từng thông tin.</li>
+<li>Thêm <code>
+</code> để mỗi thông tin nằm trên một dòng.</li>
+<li>Chạy chương trình rồi mở file <code>thongtin.txt</code> kiểm tra kết quả.</li>
+</ol>
+<b>Dữ liệu chạy thử:</b>
+<pre>Họ tên: Nguyễn Văn An
+Lớp: CNTT01
+Điểm: 8.5</pre>
+<b>Kết quả mong đợi trong thongtin.txt:</b>
+<pre>Họ tên: Nguyễn Văn An
+Lớp: CNTT01
+Điểm: 8.5</pre>
+<b>Lỗi thường gặp:</b>
+<ul>
+<li>Quên <code>encoding="utf-8"</code> → có thể lỗi tiếng Việt.</li>
+<li>Quên <code>
+</code> → dữ liệu dính trên một dòng.</li>
+<li>Chạy nhiều lần với <code>w</code> → nội dung cũ bị ghi đè.</li>
+</ul>
+</div>
 <div class="guide">Hướng dẫn: dùng <code>with open()</code>, chế độ <code>w</code>, mỗi thông tin một dòng.</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>ho_ten = input("Họ tên: ")
@@ -679,6 +897,33 @@ with open("thongtin.txt", "w", encoding="utf-8") as tep:
 
 <div class="exercise"><h3>Bài 2. Đọc và đếm dòng</h3>
 <p>Đọc file <code>thongtin.txt</code>, in từng dòng và đếm số dòng.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> biết đọc file bằng <code>readlines()</code>, duyệt từng dòng và dùng <code>len()</code> để đếm.<br><br>
+<b>Chuẩn bị:</b>
+<ul>
+<li>Đã có file <code>thongtin.txt</code> từ Bài 1.</li>
+<li>Tạo file <code>bai02.py</code> cùng thư mục.</li>
+</ul>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Mở <code>thongtin.txt</code> bằng chế độ <code>r</code>.</li>
+<li>Dùng <code>readlines()</code> để đọc các dòng thành một list.</li>
+<li>Duyệt list bằng vòng <code>for</code>.</li>
+<li>Dùng <code>strip()</code> để bỏ ký tự xuống dòng khi in.</li>
+<li>Dùng <code>len(cac_dong)</code> để đếm số dòng.</li>
+</ol>
+<b>Kết quả mong đợi:</b>
+<pre>Họ tên: Nguyễn Văn An
+Lớp: CNTT01
+Điểm: 8.5
+Số dòng: 3</pre>
+<b>Lỗi thường gặp:</b>
+<ul>
+<li><code>FileNotFoundError</code>: file không cùng thư mục hoặc sai tên.</li>
+<li>Không dùng <code>strip()</code>: khi in có thể xuất hiện dòng trống không mong muốn.</li>
+</ul>
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>with open("thongtin.txt", "r", encoding="utf-8") as tep:
     cac_dong = tep.readlines()
@@ -690,6 +935,29 @@ print("Số dòng:", len(cac_dong))</code></pre></div></div>
 
 <div class="exercise"><h3>Bài 3. Kiểm tra tệp bằng pathlib</h3>
 <p>Nhập tên file. Cho biết file có tồn tại không, tên file, phần mở rộng và thư mục cha.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> biết tạo đối tượng <code>Path</code> và khai thác thông tin đường dẫn.<br><br>
+<b>Chuẩn bị:</b> tạo file <code>bai03.py</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li><code>from pathlib import Path</code>.</li>
+<li>Nhập tên file từ bàn phím.</li>
+<li>Tạo đối tượng <code>Path(ten_file)</code>.</li>
+<li>Dùng <code>exists()</code> để kiểm tra tồn tại.</li>
+<li>Dùng <code>name</code> lấy tên file.</li>
+<li>Dùng <code>suffix</code> lấy phần mở rộng.</li>
+<li>Dùng <code>parent</code> xem thư mục cha.</li>
+</ol>
+<b>Dữ liệu chạy thử:</b>
+<pre>thongtin.txt</pre>
+<b>Kết quả mong đợi:</b>
+<pre>Tồn tại: True
+Tên: thongtin.txt
+Phần mở rộng: .txt
+Thư mục cha: .</pre>
+<b>Thử thêm:</b> nhập <code>khongco.txt</code> để quan sát <code>False</code>.
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>from pathlib import Path
 
@@ -703,6 +971,28 @@ print("Thư mục cha:", tep.parent)</code></pre></div></div>
 
 <div class="exercise"><h3>Bài 4. Liệt kê tệp theo phần mở rộng</h3>
 <p>Liệt kê tất cả file <code>.txt</code> và <code>.csv</code> trong thư mục hiện tại.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> dùng <code>glob()</code> để tìm file theo mẫu.<br><br>
+<b>Chuẩn bị:</b>
+<ul>
+<li>Trong thư mục hãy có ít nhất vài file: <code>a.txt</code>, <code>b.txt</code>, <code>sinhvien.csv</code>.</li>
+<li>Tạo file <code>bai04.py</code>.</li>
+</ul>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Tạo <code>Path(".")</code> đại diện thư mục hiện tại.</li>
+<li>Dùng <code>glob("*.txt")</code> để lấy file TXT.</li>
+<li>Dùng vòng <code>for</code> in từng file.</li>
+<li>Làm tương tự với <code>glob("*.csv")</code>.</li>
+</ol>
+<b>Kết quả mong đợi:</b>
+<pre>a.txt
+b.txt
+thongtin.txt
+sinhvien.csv</pre>
+<b>Lỗi thường gặp:</b> file nằm ở thư mục khác thì <code>Path(".")</code> sẽ không tìm thấy.
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>from pathlib import Path
 
@@ -714,6 +1004,33 @@ for tep in Path(".").glob("*.csv"):
 
 <div class="exercise"><h3>Bài 5. Ghi danh sách sinh viên vào CSV</h3>
 <p>Tạo file <code>sinhvien.csv</code> có tiêu đề và ít nhất 3 sinh viên.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> biết tạo file CSV có hàng tiêu đề và nhiều dòng dữ liệu.<br><br>
+<b>Chuẩn bị:</b> tạo <code>bai05.py</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li><code>import csv</code>.</li>
+<li>Tạo list lồng nhau chứa 3 sinh viên.</li>
+<li>Mở <code>sinhvien.csv</code> ở chế độ <code>w</code>.</li>
+<li>Dùng <code>newline=""</code> để hạn chế dòng trống trên Windows.</li>
+<li>Dùng <code>encoding="utf-8-sig"</code> để Excel hiển thị tiếng Việt tốt.</li>
+<li>Tạo đối tượng ghi bằng <code>csv.writer(tep)</code>.</li>
+<li>Dùng <code>writerow()</code> ghi tiêu đề.</li>
+<li>Dùng <code>writerows()</code> ghi nhiều sinh viên.</li>
+<li>Mở file bằng Excel để kiểm tra.</li>
+</ol>
+<b>Kết quả mong đợi:</b>
+<pre>Mã SV,Họ tên,Điểm
+SV001,Nguyễn Văn An,8.5
+SV002,Trần Thị Bình,7.0
+SV003,Lê Minh Cường,9.0</pre>
+<b>Lỗi thường gặp:</b>
+<ul>
+<li>Thiếu <code>newline=""</code> có thể phát sinh dòng trống.</li>
+<li>Dùng UTF-8 thường và mở bằng một số phiên bản Excel có thể lỗi dấu.</li>
+</ul>
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>import csv
 
@@ -736,6 +1053,28 @@ with open(
 
 <div class="exercise"><h3>Bài 6. Đọc CSV và tính trung bình</h3>
 <p>Đọc <code>sinhvien.csv</code>, in họ tên + điểm và tính điểm trung bình cả lớp.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> đọc dữ liệu CSV theo tên cột, chuyển kiểu số và tính trung bình.<br><br>
+<b>Chuẩn bị:</b> dùng <code>sinhvien.csv</code> của Bài 5 và tạo <code>bai06.py</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Mở file bằng chế độ <code>r</code>.</li>
+<li>Dùng <code>csv.DictReader()</code>.</li>
+<li>Duyệt từng sinh viên.</li>
+<li>Lấy <code>sinh_vien["Điểm"]</code>; lưu ý đây đang là chuỗi.</li>
+<li>Dùng <code>float()</code> chuyển sang số.</li>
+<li>Cộng dồn vào biến <code>tong</code>.</li>
+<li>Tăng <code>so_luong</code> sau mỗi sinh viên.</li>
+<li>Sau vòng lặp, nếu <code>so_luong &gt; 0</code> thì tính <code>tong / so_luong</code>.</li>
+</ol>
+<b>Kết quả mong đợi:</b>
+<pre>Nguyễn Văn An 8.5
+Trần Thị Bình 7.0
+Lê Minh Cường 9.0
+Điểm trung bình: 8.166666666666666</pre>
+<b>Nâng cao:</b> định dạng 2 chữ số thập phân bằng <code>f"{trung_binh:.2f}"</code>.
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>import csv
 
@@ -771,6 +1110,29 @@ if so_luong > 0:
 
 <div class="exercise"><h3>Bài 7. JSON cấu hình</h3>
 <p>Lưu thông tin ứng dụng vào JSON, sau đó đọc lại và in từng trường.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> biết ghi dictionary ra JSON rồi đọc trở lại.<br><br>
+<b>Chuẩn bị:</b> tạo <code>bai07.py</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li><code>import json</code>.</li>
+<li>Tạo dictionary <code>cau_hinh</code>.</li>
+<li>Mở <code>config.json</code> bằng chế độ <code>w</code>.</li>
+<li>Dùng <code>json.dump()</code> để ghi.</li>
+<li>Dùng <code>ensure_ascii=False</code> để giữ tiếng Việt.</li>
+<li>Dùng <code>indent=4</code> để JSON dễ đọc.</li>
+<li>Mở lại file bằng chế độ <code>r</code>.</li>
+<li>Dùng <code>json.load()</code> để chuyển JSON thành dictionary.</li>
+<li>Duyệt <code>items()</code> và in từng khóa – giá trị.</li>
+</ol>
+<b>File config.json mong đợi:</b>
+<pre>{
+    "ten": "Quản lý điểm",
+    "phien_ban": "1.0",
+    "ngon_ngu": "vi"
+}</pre>
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>import json
 
@@ -804,6 +1166,22 @@ for khoa, gia_tri in du_lieu.items():
 
 <div class="exercise"><h3>Bài 8. Xử lý nhiều loại lỗi</h3>
 <p>Nhập hai số và thực hiện phép chia. Bắt lỗi nhập sai kiểu và chia cho 0.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> phân biệt <code>ValueError</code> và <code>ZeroDivisionError</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Đặt phần nhập và chia trong khối <code>try</code>.</li>
+<li>Dùng <code>float()</code> để chuyển dữ liệu nhập.</li>
+<li>Viết <code>except ValueError</code> để xử lý khi nhập chữ.</li>
+<li>Viết <code>except ZeroDivisionError</code> để xử lý khi b = 0.</li>
+</ol>
+<b>Chạy thử 3 trường hợp:</b>
+<pre>TH1: a=10, b=2  → Kết quả: 5.0
+TH2: a=abc       → Phải nhập số.
+TH3: a=10, b=0   → Không thể chia cho 0.</pre>
+<b>Lỗi thường gặp:</b> đặt mọi lỗi vào một <code>except:</code> thì khó biết nguyên nhân cụ thể.
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>try:
     a = float(input("Nhập a: "))
@@ -819,6 +1197,23 @@ except ZeroDivisionError:
 
 <div class="exercise"><h3>Bài 9. raise kiểm tra dữ liệu</h3>
 <p>Nhập tuổi. Tuổi phải từ 0 đến 120. Nếu ngoài khoảng, chủ động phát sinh <code>ValueError</code>.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> hiểu sự khác nhau giữa lỗi cú pháp/kiểu dữ liệu và lỗi nghiệp vụ.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li>Nhập tuổi bằng <code>int()</code>.</li>
+<li>Kiểm tra nếu tuổi nhỏ hơn 0 hoặc lớn hơn 120.</li>
+<li>Dùng <code>raise ValueError(...)</code> để chủ động báo lỗi.</li>
+<li>Dùng <code>except ValueError as loi</code> để nhận thông báo lỗi.</li>
+</ol>
+<b>Chạy thử:</b>
+<pre>18  → Tuổi hợp lệ: 18
+-2  → Lỗi: Tuổi phải từ 0 đến 120.
+150 → Lỗi: Tuổi phải từ 0 đến 120.
+abc → Lỗi do không chuyển được sang int.</pre>
+<div class="why"><b>Điểm cần hiểu:</b> số 150 vẫn là số nguyên hợp lệ đối với Python, nhưng không hợp lệ theo yêu cầu nghiệp vụ; vì vậy cần <code>raise</code>.</div>
+</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>try:
     tuoi = int(input("Nhập tuổi: "))
@@ -835,6 +1230,45 @@ except ValueError as loi:
 
 <div class="exercise"><h3>Bài 10. Quản lý sinh viên có logging</h3>
 <p>Xây dựng chương trình nhập mã SV, họ tên, điểm; kiểm tra dữ liệu; lưu CSV; ghi log thành công/lỗi.</p>
+
+<div class="guide">
+<b>Mục tiêu:</b> kết hợp toàn bộ kiến thức chương: nhập dữ liệu, kiểm tra lỗi, CSV, raise và logging.<br><br>
+<b>Chuẩn bị:</b> tạo file <code>bai10.py</code>. Khi chạy thành công, chương trình sẽ tạo/ghi thêm vào <code>sinhvien.csv</code> và <code>quanly.log</code>.<br><br>
+<b>Hướng dẫn từng bước:</b>
+<ol>
+<li><code>import csv</code> và <code>import logging</code>.</li>
+<li>Cấu hình <code>logging.basicConfig()</code> để ghi log ra <code>quanly.log</code>.</li>
+<li>Trong <code>try</code>, nhập mã SV, họ tên, điểm.</li>
+<li>Dùng <code>strip()</code> để bỏ khoảng trắng thừa.</li>
+<li>Nếu mã SV rỗng thì <code>raise ValueError</code>.</li>
+<li>Nếu điểm ngoài 0–10 thì <code>raise ValueError</code>.</li>
+<li>Mở <code>sinhvien.csv</code> bằng chế độ <code>a</code> để không mất dữ liệu cũ.</li>
+<li>Dùng <code>csv.writer()</code> + <code>writerow()</code> để thêm sinh viên.</li>
+<li>Dùng <code>logging.info()</code> khi thành công.</li>
+<li>Dùng <code>logging.error()</code> trong các nhánh bắt lỗi.</li>
+</ol>
+<b>Chạy thử hợp lệ:</b>
+<pre>Mã SV: SV004
+Họ tên: Nguyễn Minh Anh
+Điểm: 8.5
+→ Đã lưu sinh viên.</pre>
+<b>Chạy thử sai:</b>
+<pre>Mã SV: [để trống]
+→ Lỗi: Mã sinh viên không được để trống.
+
+Điểm: 12
+→ Lỗi: Điểm phải từ 0 đến 10.</pre>
+<b>Sau khi chạy:</b>
+<ul>
+<li>Mở <code>sinhvien.csv</code> để kiểm tra dòng vừa thêm.</li>
+<li>Mở <code>quanly.log</code> để kiểm tra thời gian và nội dung log.</li>
+</ul>
+<b>Lỗi thường gặp:</b>
+<ul>
+<li>Đang mở CSV trong Excel nên Python không ghi được → có thể gặp <code>PermissionError</code>.</li>
+<li>Dùng chế độ <code>w</code> thay vì <code>a</code> → mất dữ liệu cũ.</li>
+</ul>
+</div>
 <div class="guide">Bắt buộc: <code>csv</code>, <code>try/except</code>, <code>raise</code>, <code>logging</code>, <code>with open()</code>.</div>
 <button class="btn" onclick="toggleAnswer(this)">Xem lời giải tham khảo</button>
 <div class="answer"><pre><code>import csv
