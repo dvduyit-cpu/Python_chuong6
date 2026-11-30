@@ -32,13 +32,18 @@ th,td{border:1px solid var(--line);padding:8px;vertical-align:top} th{background
 .guide{background:#fffbe8;border-left:4px solid #d6a000}
 .result{background:#f8fafc;border:1px dashed #b8c5d6}
 .why{background:#f7f3ff;border-left:4px solid #7c3aed}
-.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:#fcfdff}
+.exercise{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0;background:#fcfdff}.selfstudy{border:1px solid #c9d8ef;background:#f8fbff;border-radius:12px;padding:14px;margin:14px 0}.selfstudy h4{margin-top:0;color:#0b57d0}
 .btn{border:0;background:var(--b);color:#fff;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer}
 .answer{display:none;margin-top:10px}
 .badge{display:inline-block;background:var(--b2);color:var(--b);padding:4px 8px;border-radius:999px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.two{grid-template-columns:1fr}nav,header{position:static}}
 @media print{nav,.btn{display:none!important}.layout{display:block;max-width:none}main section{border:none}}
+
+.analysisbox{background:#f7f3ff;border-left:4px solid #7c3aed;padding:12px 14px;border-radius:10px;margin:10px 0}
+.codeframe{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:10px;overflow:auto}
+.runbox{background:#eef4ff;border-left:4px solid #0b57d0;padding:12px 14px;border-radius:10px;margin:10px 0}
+.checklist{background:#eefbf2;border-left:4px solid #137333;padding:12px 14px;border-radius:10px;margin:10px 0}
 </style>
 <script>
 function toggleAnswer(btn){
@@ -152,6 +157,36 @@ function toggleAnswer(btn){
 <li>Không có quyền ghi → <code>PermissionError</code>.</li>
 </ul>
 </div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 3: open() và chế độ mở tệp</h4>
+<p><b>Mục tiêu tự học:</b> phân biệt được <code>r</code>, <code>w</code>, <code>a</code>, <code>x</code> và biết khi nào nên dùng từng chế độ.</p>
+<p><b>Chuẩn bị:</b> tạo thư mục <code>CHUONG_6/MUC_03_OPEN</code> và file <code>thuchanh_open.py</code>.</p>
+<p><b>Bài thực hành:</b> chạy lần lượt 4 đoạn chương trình nhỏ với 4 chế độ mở tệp.</p>
+<ol>
+<li>Dùng <code>w</code> để tạo <code>demo.txt</code> và ghi dòng “Lần đầu”.</li>
+<li>Dùng <code>a</code> để thêm dòng “Lần hai”.</li>
+<li>Dùng <code>r</code> để đọc toàn bộ nội dung.</li>
+<li>Thử dùng <code>x</code> với file đã tồn tại để quan sát lỗi.</li>
+</ol>
+<pre><code># Bước 1: ghi mới
+with open("demo.txt", "w", encoding="utf-8") as tep:
+    tep.write("Lần đầu\n")
+
+# Bước 2: ghi nối
+with open("demo.txt", "a", encoding="utf-8") as tep:
+    tep.write("Lần hai\n")
+
+# Bước 3: đọc
+with open("demo.txt", "r", encoding="utf-8") as tep:
+    print(tep.read())</code></pre>
+<p><b>Cách chạy:</b> <code>python thuchanh_open.py</code></p>
+<div class="result"><b>Kết quả mong đợi:</b><pre>Lần đầu
+Lần hai</pre></div>
+<div class="warn"><b>Lỗi thường gặp:</b> dùng <code>w</code> lần thứ hai sẽ xóa dữ liệu cũ; dùng <code>x</code> khi file đã tồn tại sẽ phát sinh <code>FileExistsError</code>.</div>
+<p><b>Tự kiểm tra:</b> nếu muốn không xóa nội dung cũ thì dùng chế độ nào? Nếu chỉ đọc thì dùng chế độ nào?</p>
+</div>
+
 </section>
 
 <section id="doc">
@@ -367,6 +402,21 @@ print("Số dòng:", len(cac_dong))</code></pre>
 </ol>
 </div>
 </div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 4: đọc tệp</h4>
+<p><b>Mục tiêu tự học:</b> phân biệt <code>read()</code>, <code>readline()</code>, <code>readlines()</code> và đọc từng dòng bằng vòng lặp.</p>
+<p><b>Chuẩn bị:</b> tạo file <code>danhsach.txt</code> gồm 4 dòng tên sinh viên.</p>
+<ol>
+<li>Chạy <code>read()</code> để xem toàn bộ file.</li>
+<li>Chạy <code>readline()</code> để lấy một dòng.</li>
+<li>Chạy <code>readlines()</code> và dùng <code>len()</code> để đếm dòng.</li>
+<li>Dùng <code>for dong in tep</code> để đọc từng dòng.</li>
+</ol>
+<p><b>Cách chạy:</b> <code>python bai_doc_file.py</code></p>
+<p><b>Tự kiểm tra:</b> khi file rất lớn, nên ưu tiên <code>read()</code> hay duyệt từng dòng? Vì sao?</p>
+</div>
+
 </section>
 
 <section id="ghi">
@@ -392,6 +442,32 @@ with open("sinhvien.txt", "w", encoding="utf-8") as tep:
     tep.write("Sinh viên đã đăng nhập.\n")</code></pre>
 
 <div class="why"><b>Vì sao dùng <code>a</code>?</b> Nhật ký và lịch sử thường cần giữ dữ liệu cũ, chỉ thêm dữ liệu mới ở cuối.</div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 5: ghi tệp</h4>
+<p><b>Mục tiêu tự học:</b> biết dùng <code>write()</code>, <code>writelines()</code> và hiểu khác nhau giữa ghi mới và ghi nối.</p>
+<p><b>Chuẩn bị:</b> tạo <code>thuchanh_ghi.py</code>.</p>
+<ol>
+<li>Tạo list 3 tên sinh viên.</li>
+<li>Dùng <code>writelines()</code> ghi ra <code>sinhvien.txt</code>.</li>
+<li>Dùng <code>a</code> thêm sinh viên thứ tư.</li>
+<li>Mở file để kiểm tra nội dung.</li>
+</ol>
+<pre><code>danh_sach = [
+    "Nguyễn Văn An\n",
+    "Trần Thị Bình\n",
+    "Lê Minh Cường\n"
+]
+
+with open("sinhvien.txt", "w", encoding="utf-8") as tep:
+    tep.writelines(danh_sach)
+
+with open("sinhvien.txt", "a", encoding="utf-8") as tep:
+    tep.write("Phạm Minh Tuấn\n")</code></pre>
+<div class="result"><b>Kết quả mong đợi:</b> file có 4 dòng sinh viên.</div>
+<p><b>Tự kiểm tra:</b> vì sao mỗi chuỗi trong list cần có <code>\n</code> khi dùng <code>writelines()</code>?</p>
+</div>
+
 </section>
 
 <section id="with">
@@ -413,6 +489,19 @@ print(noi_dung)</code></pre>
 
 <h3>6.3. Khi nào nên dùng?</h3>
 <p>Gần như mọi trường hợp đọc/ghi tệp trong Python cơ bản đều nên dùng <code>with open()</code>.</p>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 6: with open()</h4>
+<p><b>Mục tiêu tự học:</b> hiểu vì sao <code>with open()</code> an toàn hơn việc tự gọi <code>close()</code>.</p>
+<ol>
+<li>Viết một phiên bản dùng <code>open()</code> + <code>close()</code>.</li>
+<li>Viết lại bằng <code>with open()</code>.</li>
+<li>So sánh độ ngắn gọn và khả năng tự đóng file.</li>
+</ol>
+<div class="why"><b>Điểm cần nhớ:</b> ra khỏi khối <code>with</code> thì file được đóng tự động, kể cả khi trong quá trình xử lý có lỗi.</div>
+<p><b>Tự kiểm tra:</b> trong các bài File I/O cơ bản, nên ưu tiên cách nào?</p>
+</div>
+
 </section>
 
 <section id="pathlib">
@@ -477,6 +566,23 @@ for tep in Path(".").glob("*.txt"):
 for tep in Path(".").glob("*.csv"):
     print(tep)</code></pre></div>
 </div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 7: pathlib</h4>
+<p><b>Mục tiêu tự học:</b> thao tác đường dẫn, kiểm tra file/thư mục, tạo thư mục và tìm file theo mẫu.</p>
+<p><b>Chuẩn bị:</b> tạo thư mục <code>DU_LIEU</code> và một vài file <code>.txt</code>, <code>.csv</code>.</p>
+<ol>
+<li>Tạo <code>Path("DU_LIEU")</code>.</li>
+<li>Dùng <code>exists()</code>, <code>is_dir()</code>, <code>is_file()</code>.</li>
+<li>Dùng <code>name</code>, <code>stem</code>, <code>suffix</code>, <code>parent</code>.</li>
+<li>Dùng <code>mkdir(parents=True, exist_ok=True)</code>.</li>
+<li>Dùng <code>glob("*.txt")</code> và <code>glob("*.csv")</code>.</li>
+</ol>
+<p><b>Cách chạy:</b> <code>python thuchanh_pathlib.py</code></p>
+<div class="warn"><b>Lỗi thường gặp:</b> nhầm thư mục làm việc hiện tại; <code>Path(".")</code> luôn dựa vào thư mục chương trình đang chạy.</div>
+<p><b>Tự kiểm tra:</b> <code>name</code>, <code>stem</code> và <code>suffix</code> khác nhau như thế nào?</p>
+</div>
+
 </section>
 
 <section id="csv">
@@ -541,6 +647,25 @@ with open("sinhvien.csv", "r", encoding="utf-8-sig") as tep:
         )</code></pre>
 
 <div class="why"><b>Khi nào dùng DictReader?</b> Khi file có hàng tiêu đề và muốn truy cập dữ liệu theo tên cột thay vì vị trí cột.</div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 8: CSV</h4>
+<p><b>Mục tiêu tự học:</b> tự tạo một bảng điểm CSV, đọc lại và tính thống kê.</p>
+<p><b>Chuẩn bị:</b> tạo <code>thuchanh_csv.py</code>.</p>
+<ol>
+<li>Tạo list gồm ít nhất 5 sinh viên.</li>
+<li>Ghi tiêu đề bằng <code>writerow()</code>.</li>
+<li>Ghi nhiều dòng bằng <code>writerows()</code>.</li>
+<li>Mở file bằng Excel để kiểm tra tiếng Việt.</li>
+<li>Đọc lại bằng <code>DictReader</code>.</li>
+<li>Chuyển cột điểm từ chuỗi sang <code>float</code>.</li>
+<li>Tính điểm trung bình và lọc sinh viên đạt từ 5 điểm.</li>
+</ol>
+<div class="result"><b>Kết quả mong đợi:</b> tạo được file <code>sinhvien.csv</code> mở đúng bằng Excel, chương trình in danh sách và điểm trung bình.</div>
+<div class="warn"><b>Lỗi thường gặp:</b> quên <code>newline=""</code>, quên <code>utf-8-sig</code>, hoặc dùng sai tên cột trong <code>DictReader</code>.</div>
+<p><b>Tự kiểm tra:</b> vì sao dữ liệu đọc từ CSV cần chuyển sang <code>float</code> trước khi tính toán?</p>
+</div>
+
 </section>
 
 <section id="json">
@@ -589,6 +714,22 @@ print(sinh_vien["diem"])</code></pre>
 <tr><td><code>dumps()</code></td><td>Python object</td><td>Chuỗi JSON</td></tr>
 <tr><td><code>loads()</code></td><td>Chuỗi JSON</td><td>Python object</td></tr>
 </table>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 9: JSON</h4>
+<p><b>Mục tiêu tự học:</b> lưu và khôi phục dữ liệu có cấu trúc bằng JSON.</p>
+<ol>
+<li>Tạo dictionary cấu hình chương trình.</li>
+<li>Ghi bằng <code>json.dump()</code>.</li>
+<li>Mở file JSON để quan sát định dạng.</li>
+<li>Đọc lại bằng <code>json.load()</code>.</li>
+<li>Dùng <code>json.dumps()</code> để thử chuyển dictionary thành chuỗi JSON.</li>
+<li>Dùng <code>json.loads()</code> chuyển chuỗi JSON trở lại dictionary.</li>
+</ol>
+<div class="why"><b>Điểm cần nhớ:</b> <code>dump/load</code> làm việc với file; <code>dumps/loads</code> làm việc với chuỗi.</div>
+<p><b>Tự kiểm tra:</b> khi lưu cấu hình ứng dụng, CSV hay JSON phù hợp hơn? Vì sao?</p>
+</div>
+
 </section>
 
 <section id="exception">
@@ -639,6 +780,22 @@ except ValueError as loi:
     print("Chi tiết lỗi:", loi)</code></pre>
 
 <div class="warn"><b>Không nên:</b> dùng <code>except:</code> quá rộng nếu chưa cần thiết, vì có thể che mất lỗi thật.</div>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 10: ngoại lệ</h4>
+<p><b>Mục tiêu tự học:</b> nhận biết lỗi thường gặp và viết nhánh xử lý phù hợp.</p>
+<p><b>Thực hành 4 tình huống:</b></p>
+<ol>
+<li>Nhập <code>abc</code> vào <code>int()</code> → quan sát <code>ValueError</code>.</li>
+<li>Chia cho 0 → quan sát <code>ZeroDivisionError</code>.</li>
+<li>Mở file không tồn tại → quan sát <code>FileNotFoundError</code>.</li>
+<li>Truy cập index vượt list → quan sát <code>IndexError</code>.</li>
+</ol>
+<p>Sau đó viết <code>try/except</code> để chương trình không dừng đột ngột.</p>
+<div class="warn"><b>Không nên:</b> dùng một <code>except:</code> chung cho mọi lỗi nếu có thể bắt đúng loại ngoại lệ.</div>
+<p><b>Tự kiểm tra:</b> ngoại lệ khác lỗi cú pháp ở điểm nào?</p>
+</div>
+
 </section>
 
 <section id="raise">
@@ -666,6 +823,19 @@ except ValueError as loi:
 
 except ValueError as loi:
     print("Lỗi:", loi)</code></pre>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 11: raise</h4>
+<p><b>Mục tiêu tự học:</b> hiểu lỗi nghiệp vụ và biết tự phát sinh ngoại lệ.</p>
+<p><b>Bài thực hành:</b> viết hàm kiểm tra học phí phải lớn hơn 0 và điểm phải nằm từ 0 đến 10.</p>
+<ol>
+<li>Nếu học phí ≤ 0 → <code>raise ValueError</code>.</li>
+<li>Nếu điểm ngoài 0–10 → <code>raise ValueError</code>.</li>
+<li>Bắt lỗi bằng <code>except ValueError as loi</code>.</li>
+</ol>
+<p><b>Tự kiểm tra:</b> vì sao số 15 không gây lỗi Python nhưng vẫn cần <code>raise</code> khi nó được dùng làm điểm?</p>
+</div>
+
 </section>
 
 <section id="else-finally">
@@ -705,6 +875,19 @@ else:
 
 finally:
     # luôn chạy</code></pre>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 12: else và finally</h4>
+<p><b>Mục tiêu tự học:</b> hiểu luồng chạy của bốn khối <code>try/except/else/finally</code>.</p>
+<p><b>Thực hành:</b> chạy chương trình hai lần:</p>
+<ol>
+<li>Lần 1 với file tồn tại → quan sát <code>else</code> và <code>finally</code>.</li>
+<li>Lần 2 đổi sang file không tồn tại → quan sát <code>except</code> và <code>finally</code>.</li>
+</ol>
+<div class="result"><b>Kết luận:</b> <code>finally</code> luôn chạy; <code>else</code> chỉ chạy khi <code>try</code> không có lỗi.</div>
+<p><b>Tự kiểm tra:</b> nếu đã dùng <code>with open()</code>, có cần dùng <code>finally</code> chỉ để đóng file nữa không?</p>
+</div>
+
 </section>
 
 <section id="logging">
@@ -763,6 +946,22 @@ except ValueError:
     )
 
     print("Dữ liệu không hợp lệ.")</code></pre>
+
+<div class="selfstudy">
+<h4>Tự học và thực hành mục 13: logging</h4>
+<p><b>Mục tiêu tự học:</b> tạo file nhật ký và phân biệt các mức log.</p>
+<ol>
+<li>Tạo <code>thuchanh_logging.py</code>.</li>
+<li>Cấu hình <code>logging.basicConfig()</code>.</li>
+<li>Ghi một dòng <code>INFO</code> khi chương trình bắt đầu.</li>
+<li>Ghi <code>WARNING</code> khi dữ liệu gần giới hạn.</li>
+<li>Ghi <code>ERROR</code> khi nhập sai dữ liệu.</li>
+<li>Chạy nhiều lần rồi mở file <code>chuong_trinh.log</code>.</li>
+</ol>
+<div class="result"><b>Kết quả mong đợi:</b> file log có thời gian, mức log và nội dung sự kiện.</div>
+<p><b>Tự kiểm tra:</b> trường hợp nào nên dùng <code>print()</code>, trường hợp nào nên dùng <code>logging</code>?</p>
+</div>
+
 </section>
 
 <section id="tich-hop">
@@ -830,10 +1029,40 @@ except PermissionError:
     )
 
     print("Không thể ghi tệp.")</code></pre>
+
+<div class="selfstudy">
+<h4>Hướng dẫn tự học bài tích hợp</h4>
+<p><b>Mục tiêu:</b> kết nối nhiều kiến thức trong một chương trình hoàn chỉnh.</p>
+<ol>
+<li>Chạy thử với dữ liệu đúng.</li>
+<li>Mở <code>diem.csv</code> kiểm tra dòng vừa ghi.</li>
+<li>Mở <code>diem.log</code> kiểm tra log.</li>
+<li>Chạy với điểm 12 để kiểm tra <code>raise</code>.</li>
+<li>Chạy với điểm <code>abc</code> để kiểm tra <code>ValueError</code>.</li>
+<li>Mở file CSV bằng Excel trong lúc chạy để thử quan sát khả năng gặp <code>PermissionError</code>.</li>
+</ol>
+<p><b>Câu hỏi tự đánh giá:</b> nếu muốn bổ sung cột ngày nhập dữ liệu, cần thay đổi những vị trí nào?</p>
+</div>
+
 </section>
 
 <section id="cuoi-chuong">
 <h2>15. 10 bài tập cuối chương</h2>
+
+
+<div class="selfstudy">
+<h4>Mẫu tự học áp dụng cho cả 10 bài cuối chương</h4>
+<p>Trước khi mở lời giải, sinh viên nên hoàn thành 7 bước:</p>
+<ol>
+<li>Đọc yêu cầu và xác định dữ liệu vào – dữ liệu ra.</li>
+<li>Liệt kê các hàm/module cần dùng.</li>
+<li>Tạo đúng file Python và file dữ liệu liên quan.</li>
+<li>Viết chương trình theo từng bước nhỏ.</li>
+<li>Chạy ít nhất 2 bộ dữ liệu thử.</li>
+<li>Kiểm tra file kết quả sinh ra.</li>
+<li>Chỉ mở lời giải sau khi đã tự sửa lỗi ít nhất một lần.</li>
+</ol>
+</div>
 
 <div class="note">
 <b>Cách thực hành chung cho tất cả bài:</b>
@@ -850,6 +1079,23 @@ except PermissionError:
 
 <div class="exercise"><h3>Bài 1. Ghi tệp văn bản</h3>
 <p>Nhập họ tên, lớp, điểm và ghi vào <code>thongtin.txt</code>.</p>
+
+<div class="analysisbox"><b>Phân tích đề:</b> Nhập họ tên, lớp, điểm và ghi ra <code>thongtin.txt</code>. Cần dùng <code>input()</code>, <code>with open()</code>, <code>write()</code>.</div>
+<div class="guide"><b>Hướng dẫn từng bước:</b><ol><li>Tạo <code>bai01.py</code>.</li><li>Nhập 3 thông tin.</li><li>Mở <code>thongtin.txt</code> bằng chế độ <code>w</code>.</li><li>Ghi từng dòng, nhớ <code>
+</code>.</li><li>Chạy và mở file kiểm tra.</li></ol></div>
+<div class="runbox"><b>Code khung:</b><pre class="codeframe"><code>ho_ten = input("Họ tên: ")
+lop = input("Lớp: ")
+diem = input("Điểm: ")
+
+with open("thongtin.txt", "w", encoding="utf-8") as tep:
+    tep.write(...)
+    tep.write(...)
+    tep.write(...)</code></pre><b>Chạy:</b> <code>python bai01.py</code></div>
+<div class="result"><b>Kết quả mong đợi:</b> file có 3 dòng Họ tên, Lớp, Điểm.</div>
+<div class="warn"><b>Lỗi thường gặp:</b> quên <code>
+</code>, quên UTF-8, dùng nhầm <code>w</code>/<code>a</code>.</div>
+
+<p><b>Cách chạy:</b> <code>python bai01.py</code>. Sau khi chạy, mở <code>thongtin.txt</code> để kiểm tra.</p>
 
 <div class="guide">
 <b>Mục tiêu:</b> biết dùng <code>input()</code>, <code>with open()</code>, <code>write()</code> và chế độ <code>w</code>.<br><br>
@@ -898,6 +1144,19 @@ with open("thongtin.txt", "w", encoding="utf-8") as tep:
 <div class="exercise"><h3>Bài 2. Đọc và đếm dòng</h3>
 <p>Đọc file <code>thongtin.txt</code>, in từng dòng và đếm số dòng.</p>
 
+<div class="analysisbox"><b>Phân tích đề:</b> Đọc <code>thongtin.txt</code>, in từng dòng và đếm số dòng. Dùng <code>readlines()</code>, <code>strip()</code>, <code>len()</code>.</div>
+<div class="guide"><b>Hướng dẫn:</b><ol><li>Đặt <code>thongtin.txt</code> cùng thư mục <code>bai02.py</code>.</li><li>Mở bằng <code>r</code>.</li><li>Dùng <code>readlines()</code>.</li><li>Duyệt bằng <code>for</code>.</li><li>Dùng <code>len()</code> đếm.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>with open("thongtin.txt", "r", encoding="utf-8") as tep:
+    cac_dong = ...
+
+for dong in cac_dong:
+    print(...)
+
+print("Số dòng:", ...)</code></pre><b>Chạy:</b> <code>python bai02.py</code></div>
+<div class="warn"><b>Lỗi thường gặp:</b> <code>FileNotFoundError</code> do sai tên file hoặc khác thư mục.</div>
+
+<p><b>Cách chạy:</b> bảo đảm <code>thongtin.txt</code> nằm cùng thư mục rồi chạy <code>python bai02.py</code>.</p>
+
 <div class="guide">
 <b>Mục tiêu:</b> biết đọc file bằng <code>readlines()</code>, duyệt từng dòng và dùng <code>len()</code> để đếm.<br><br>
 <b>Chuẩn bị:</b>
@@ -936,6 +1195,18 @@ print("Số dòng:", len(cac_dong))</code></pre></div></div>
 <div class="exercise"><h3>Bài 3. Kiểm tra tệp bằng pathlib</h3>
 <p>Nhập tên file. Cho biết file có tồn tại không, tên file, phần mở rộng và thư mục cha.</p>
 
+<div class="analysisbox"><b>Phân tích đề:</b> Dùng <code>Path</code> để kiểm tra tồn tại, tên, phần mở rộng, thư mục cha.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Import <code>Path</code>.</li><li>Nhập tên file.</li><li>Tạo <code>Path(ten_file)</code>.</li><li>Dùng <code>exists()</code>, <code>name</code>, <code>suffix</code>, <code>parent</code>.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>from pathlib import Path
+ten_file = input("Tên file: ")
+tep = Path(...)
+print("Tồn tại:", ...)
+print("Tên:", ...)
+print("Phần mở rộng:", ...)
+print("Thư mục cha:", ...)</code></pre><b>Chạy:</b> <code>python bai03.py</code></div>
+
+<p><b>Cách chạy:</b> <code>python bai03.py</code>, thử cả tên file tồn tại và không tồn tại.</p>
+
 <div class="guide">
 <b>Mục tiêu:</b> biết tạo đối tượng <code>Path</code> và khai thác thông tin đường dẫn.<br><br>
 <b>Chuẩn bị:</b> tạo file <code>bai03.py</code>.<br><br>
@@ -972,6 +1243,18 @@ print("Thư mục cha:", tep.parent)</code></pre></div></div>
 <div class="exercise"><h3>Bài 4. Liệt kê tệp theo phần mở rộng</h3>
 <p>Liệt kê tất cả file <code>.txt</code> và <code>.csv</code> trong thư mục hiện tại.</p>
 
+<div class="analysisbox"><b>Phân tích đề:</b> Tìm file theo mẫu <code>*.txt</code> và <code>*.csv</code> trong thư mục hiện tại.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Tạo vài file mẫu.</li><li>Dùng <code>Path(".").glob("*.txt")</code>.</li><li>Duyệt bằng <code>for</code>.</li><li>Lặp lại với CSV.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>from pathlib import Path
+
+for tep in Path(".").glob("..."):
+    print(tep)
+
+for tep in Path(".").glob("..."):
+    print(tep)</code></pre><b>Chạy:</b> <code>python bai04.py</code></div>
+
+<p><b>Cách chạy:</b> tạo vài file mẫu trong cùng thư mục rồi chạy <code>python bai04.py</code>.</p>
+
 <div class="guide">
 <b>Mục tiêu:</b> dùng <code>glob()</code> để tìm file theo mẫu.<br><br>
 <b>Chuẩn bị:</b>
@@ -1004,6 +1287,18 @@ for tep in Path(".").glob("*.csv"):
 
 <div class="exercise"><h3>Bài 5. Ghi danh sách sinh viên vào CSV</h3>
 <p>Tạo file <code>sinhvien.csv</code> có tiêu đề và ít nhất 3 sinh viên.</p>
+
+<div class="analysisbox"><b>Phân tích đề:</b> Tạo bảng CSV có tiêu đề và nhiều sinh viên. Dùng <code>csv.writer()</code>, <code>writerow()</code>, <code>writerows()</code>.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Import <code>csv</code>.</li><li>Tạo list lồng nhau.</li><li>Mở file với <code>newline=""</code>, <code>utf-8-sig</code>.</li><li>Ghi tiêu đề.</li><li>Ghi dữ liệu.</li><li>Mở Excel kiểm tra.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>import csv
+du_lieu = [[...],[...],[...]]
+
+with open("sinhvien.csv", "w", newline="", encoding="utf-8-sig") as tep:
+    ghi = csv.writer(tep)
+    ghi.writerow([...])
+    ghi.writerows(...)</code></pre><b>Chạy:</b> <code>python bai05.py</code></div>
+
+<p><b>Cách chạy:</b> <code>python bai05.py</code>, sau đó mở <code>sinhvien.csv</code> bằng Excel.</p>
 
 <div class="guide">
 <b>Mục tiêu:</b> biết tạo file CSV có hàng tiêu đề và nhiều dòng dữ liệu.<br><br>
@@ -1053,6 +1348,24 @@ with open(
 
 <div class="exercise"><h3>Bài 6. Đọc CSV và tính trung bình</h3>
 <p>Đọc <code>sinhvien.csv</code>, in họ tên + điểm và tính điểm trung bình cả lớp.</p>
+
+<div class="analysisbox"><b>Phân tích đề:</b> Đọc CSV theo tên cột, chuyển điểm sang số, cộng dồn và tính trung bình.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Dùng <code>DictReader</code>.</li><li>Duyệt từng sinh viên.</li><li>Lấy cột Điểm.</li><li>Dùng <code>float()</code>.</li><li>Cộng vào tổng và tăng số lượng.</li><li>Tính trung bình.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>import csv
+tong = 0
+so_luong = 0
+
+with open("sinhvien.csv", "r", encoding="utf-8-sig") as tep:
+    doc = csv.DictReader(tep)
+    for sinh_vien in doc:
+        diem = float(...)
+        tong += ...
+        so_luong += ...
+
+if so_luong > 0:
+    print("Điểm trung bình:", ...)</code></pre><b>Chạy:</b> <code>python bai06.py</code></div>
+
+<p><b>Cách chạy:</b> cần có <code>sinhvien.csv</code> từ Bài 5 rồi chạy <code>python bai06.py</code>.</p>
 
 <div class="guide">
 <b>Mục tiêu:</b> đọc dữ liệu CSV theo tên cột, chuyển kiểu số và tính trung bình.<br><br>
@@ -1111,6 +1424,19 @@ if so_luong > 0:
 <div class="exercise"><h3>Bài 7. JSON cấu hình</h3>
 <p>Lưu thông tin ứng dụng vào JSON, sau đó đọc lại và in từng trường.</p>
 
+<div class="analysisbox"><b>Phân tích đề:</b> Lưu dictionary thành JSON rồi đọc lại.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Import <code>json</code>.</li><li>Tạo dictionary.</li><li>Dùng <code>json.dump()</code>.</li><li>Dùng <code>ensure_ascii=False</code>, <code>indent=4</code>.</li><li>Dùng <code>json.load()</code> đọc lại.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>import json
+cau_hinh = {...}
+
+with open("config.json", "w", encoding="utf-8") as tep:
+    json.dump(...)
+
+with open("config.json", "r", encoding="utf-8") as tep:
+    du_lieu = json.load(...)</code></pre><b>Chạy:</b> <code>python bai07.py</code></div>
+
+<p><b>Cách chạy:</b> <code>python bai07.py</code>, sau đó mở <code>config.json</code>.</p>
+
 <div class="guide">
 <b>Mục tiêu:</b> biết ghi dictionary ra JSON rồi đọc trở lại.<br><br>
 <b>Chuẩn bị:</b> tạo <code>bai07.py</code>.<br><br>
@@ -1167,6 +1493,21 @@ for khoa, gia_tri in du_lieu.items():
 <div class="exercise"><h3>Bài 8. Xử lý nhiều loại lỗi</h3>
 <p>Nhập hai số và thực hiện phép chia. Bắt lỗi nhập sai kiểu và chia cho 0.</p>
 
+<div class="analysisbox"><b>Phân tích đề:</b> Có hai lỗi chính: nhập không phải số và chia cho 0.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Đặt phần nhập và chia trong <code>try</code>.</li><li>Bắt <code>ValueError</code>.</li><li>Bắt <code>ZeroDivisionError</code>.</li><li>Thử ít nhất 3 bộ dữ liệu.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>try:
+    a = float(input("Nhập a: "))
+    b = float(input("Nhập b: "))
+    print(...)
+
+except ValueError:
+    print(...)
+
+except ZeroDivisionError:
+    print(...)</code></pre><b>Test:</b> 10/2, nhập abc, 10/0.</div>
+
+<p><b>Cách chạy:</b> <code>python bai08.py</code>; thử dữ liệu đúng, chữ thay số và chia cho 0.</p>
+
 <div class="guide">
 <b>Mục tiêu:</b> phân biệt <code>ValueError</code> và <code>ZeroDivisionError</code>.<br><br>
 <b>Hướng dẫn từng bước:</b>
@@ -1197,6 +1538,18 @@ except ZeroDivisionError:
 
 <div class="exercise"><h3>Bài 9. raise kiểm tra dữ liệu</h3>
 <p>Nhập tuổi. Tuổi phải từ 0 đến 120. Nếu ngoài khoảng, chủ động phát sinh <code>ValueError</code>.</p>
+
+<div class="analysisbox"><b>Phân tích đề:</b> Tuổi đúng kiểu số nhưng có thể sai điều kiện nghiệp vụ.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Nhập tuổi.</li><li>Nếu ngoài 0–120 thì <code>raise ValueError</code>.</li><li>Bắt lỗi bằng <code>except ValueError as loi</code>.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>try:
+    tuoi = int(input("Nhập tuổi: "))
+    if ...:
+        raise ValueError("...")
+    print("Tuổi hợp lệ:", tuoi)
+except ValueError as loi:
+    print("Lỗi:", loi)</code></pre><b>Test:</b> 18, -2, 150, abc.</div>
+
+<p><b>Cách chạy:</b> <code>python bai09.py</code>; thử tuổi hợp lệ, tuổi âm, tuổi trên 120 và nhập chữ.</p>
 
 <div class="guide">
 <b>Mục tiêu:</b> hiểu sự khác nhau giữa lỗi cú pháp/kiểu dữ liệu và lỗi nghiệp vụ.<br><br>
@@ -1230,6 +1583,36 @@ except ValueError as loi:
 
 <div class="exercise"><h3>Bài 10. Quản lý sinh viên có logging</h3>
 <p>Xây dựng chương trình nhập mã SV, họ tên, điểm; kiểm tra dữ liệu; lưu CSV; ghi log thành công/lỗi.</p>
+
+<div class="analysisbox"><b>Phân tích đề:</b> Kết hợp kiểm tra dữ liệu, CSV, <code>raise</code>, <code>logging</code> và bắt lỗi.</div>
+<div class="guide"><b>Các bước:</b><ol><li>Import <code>csv</code> và <code>logging</code>.</li><li>Cấu hình log.</li><li>Nhập mã SV, họ tên, điểm.</li><li>Kiểm tra mã rỗng và điểm 0–10.</li><li>Mở CSV bằng <code>a</code>.</li><li>Ghi dữ liệu.</li><li>Ghi log INFO khi thành công.</li><li>Ghi ERROR khi lỗi.</li></ol></div>
+<div class="runbox"><pre class="codeframe"><code>import csv
+import logging
+
+logging.basicConfig(...)
+
+try:
+    ma_sv = ...
+    ho_ten = ...
+    diem = ...
+
+    if ...:
+        raise ValueError(...)
+
+    with open("sinhvien.csv", "a", newline="", encoding="utf-8-sig") as tep:
+        ghi = csv.writer(tep)
+        ghi.writerow(...)
+
+    logging.info(...)
+
+except ValueError as loi:
+    logging.error(...)
+
+except PermissionError:
+    logging.error(...)</code></pre><b>Chạy:</b> <code>python bai10.py</code></div>
+<div class="result"><b>Sau khi chạy:</b> kiểm tra cả <code>sinhvien.csv</code> và <code>quanly.log</code>.</div>
+
+<p><b>Cách chạy:</b> <code>python bai10.py</code>; sau đó kiểm tra cả <code>sinhvien.csv</code> và <code>quanly.log</code>.</p>
 
 <div class="guide">
 <b>Mục tiêu:</b> kết hợp toàn bộ kiến thức chương: nhập dữ liệu, kiểm tra lỗi, CSV, raise và logging.<br><br>
@@ -1328,6 +1711,21 @@ except PermissionError:
 
     print("Không thể ghi tệp.")</code></pre></div></div>
 
+<div class="checklist">
+<h3>Tự đánh giá cuối chương</h3>
+<ol>
+<li>Phân biệt được r, w, a, x.</li>
+<li>Biết read(), readline(), readlines().</li>
+<li>Biết xử lý FileNotFoundError.</li>
+<li>Biết dùng pathlib.</li>
+<li>Biết đọc/ghi CSV.</li>
+<li>Biết đọc/ghi JSON.</li>
+<li>Biết try/except/else/finally.</li>
+<li>Biết dùng raise.</li>
+<li>Biết ghi logging ra file.</li>
+<li>Tự viết được chương trình lưu dữ liệu + xử lý lỗi + logging.</li>
+</ol>
+</div>
 <div class="note">
 <b>Gợi ý phân bổ 8 giờ:</b><br>
 Tiết 1–2: File I/O, open(), read/write, with open().<br>
