@@ -77,6 +77,7 @@ function toggleAnswer(btn){
 <a href="#logging">13. logging</a>
 <a href="#tich-hop">14. Bài tích hợp</a>
 <a href="#cuoi-chuong">15. 10 bài cuối chương</a>
+<a href="#baitap-bo-sung">16. 10 bài bổ sung</a>
 </nav>
 
 <main>
@@ -1734,6 +1735,181 @@ Tiết 4–5: CSV, JSON và bài thực hành dữ liệu.<br>
 Tiết 6: try/except, nhiều loại ngoại lệ, raise.<br>
 Tiết 7: else/finally và logging.<br>
 Tiết 8: bài tích hợp + bài tập cuối chương.
+</div>
+</section>
+
+
+<section id="baitap-bo-sung">
+<h2>16. 10 bài tập bổ sung có hướng dẫn giải – không cung cấp code</h2>
+
+<div class="note"><b>Mục tiêu:</b> Sinh viên tự viết chương trình dựa trên phần phân tích và hướng dẫn. Phần này không cung cấp code hoàn chỉnh.</div>
+
+<div class="exercise">
+<h3>Bài 11. Đếm số từ trong tệp văn bản</h3>
+<p><b>Yêu cầu:</b> Đọc file <code>vanban.txt</code>, đếm tổng số dòng và tổng số từ.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Cần đọc nội dung, tách thành các từ và đếm số phần tử.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Tạo file <code>vanban.txt</code> có ít nhất 3 dòng.</li>
+<li>Đọc toàn bộ nội dung file.</li>
+<li>Đếm số dòng.</li>
+<li>Tách nội dung thành các từ theo khoảng trắng.</li>
+<li>Đếm số từ.</li>
+<li>In số dòng và số từ.</li>
+</ol></div>
+<div class="result"><b>Dữ liệu thử:</b><pre>Python rất dễ học
+File IO rất hữu ích
+Hôm nay học chương 6</pre><b>Kết quả mong đợi:</b> chương trình in đúng tổng số dòng và tổng số từ.</div>
+<div class="warn"><b>Lưu ý:</b> Dòng trống có thể ảnh hưởng đến cách đếm nếu xử lý không cẩn thận.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 12. Tìm dòng dài nhất trong tệp</h3>
+<p><b>Yêu cầu:</b> Đọc file <code>ghichu.txt</code> và tìm dòng có nhiều ký tự nhất.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Duyệt từng dòng và so sánh độ dài.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Mở file và đọc từng dòng.</li>
+<li>Tạo biến lưu dòng dài nhất hiện tại.</li>
+<li>Tạo biến lưu độ dài lớn nhất.</li>
+<li>Bỏ ký tự xuống dòng trước khi đo độ dài.</li>
+<li>Nếu dòng hiện tại dài hơn thì cập nhật.</li>
+<li>In dòng dài nhất và số ký tự.</li>
+</ol></div>
+<div class="result"><b>Kết quả mong đợi:</b> hiển thị đúng nội dung dòng dài nhất và độ dài của dòng đó.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 13. Sao chép nội dung tệp</h3>
+<p><b>Yêu cầu:</b> Sao chép nội dung từ <code>nguon.txt</code> sang <code>ban_sao.txt</code>.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Đọc từ file nguồn và ghi sang file đích.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Kiểm tra <code>nguon.txt</code> có tồn tại.</li>
+<li>Đọc nội dung file nguồn.</li>
+<li>Tạo file <code>ban_sao.txt</code>.</li>
+<li>Ghi toàn bộ nội dung sang file mới.</li>
+<li>Đọc lại file bản sao để kiểm tra.</li>
+</ol></div>
+<div class="warn"><b>Lỗi cần xử lý:</b> file nguồn không tồn tại.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 14. Tìm sinh viên có điểm cao nhất trong CSV</h3>
+<p><b>Yêu cầu:</b> Đọc <code>sinhvien.csv</code> và tìm sinh viên có điểm cao nhất.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Điểm đọc từ CSV là chuỗi nên phải chuyển sang số trước khi so sánh.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Đọc file theo dạng dictionary.</li>
+<li>Tạo biến lưu sinh viên điểm cao nhất.</li>
+<li>Tạo biến lưu điểm cao nhất.</li>
+<li>Duyệt từng dòng.</li>
+<li>Chuyển cột điểm sang số.</li>
+<li>Nếu điểm hiện tại lớn hơn thì cập nhật.</li>
+<li>In họ tên và điểm cao nhất.</li>
+</ol></div>
+<div class="result"><b>Kết quả mong đợi:</b> hiển thị đúng sinh viên có điểm cao nhất.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 15. Lọc sinh viên chưa đạt ra file mới</h3>
+<p><b>Yêu cầu:</b> Từ <code>sinhvien.csv</code>, tạo <code>chuadat.csv</code> chứa sinh viên có điểm dưới 5.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Đọc CSV, lọc theo điều kiện, ghi dữ liệu phù hợp ra file CSV mới.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Đọc file gốc.</li>
+<li>Chuyển điểm sang số.</li>
+<li>Kiểm tra điểm &lt; 5.</li>
+<li>Lưu các dòng phù hợp.</li>
+<li>Tạo <code>chuadat.csv</code>.</li>
+<li>Ghi hàng tiêu đề.</li>
+<li>Ghi các sinh viên chưa đạt.</li>
+</ol></div>
+<div class="warn"><b>Lưu ý:</b> file mới nên giữ cùng cấu trúc cột với file gốc.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 16. Đọc cấu hình chương trình từ JSON</h3>
+<p><b>Yêu cầu:</b> Tạo <code>config.json</code> chứa tên hệ thống, phiên bản, chế độ chạy; sau đó đọc và hiển thị.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> JSON phù hợp với dữ liệu cấu hình dạng khóa – giá trị.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Tạo dữ liệu cấu hình có ít nhất 3 khóa.</li>
+<li>Ghi dữ liệu vào JSON.</li>
+<li>Đọc lại file JSON.</li>
+<li>Duyệt từng khóa – giá trị.</li>
+<li>Hiển thị cấu hình theo dạng dễ đọc.</li>
+</ol></div>
+<div class="result"><b>Nâng cao:</b> thêm một cấu hình kiểu list, ví dụ danh sách module được bật.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 17. Kiểm tra file JSON bị lỗi định dạng</h3>
+<p><b>Yêu cầu:</b> Đọc một file JSON và xử lý trường hợp JSON sai cú pháp.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Có thể gặp lỗi không tìm thấy file hoặc lỗi dữ liệu JSON không hợp lệ.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Tạo một file JSON hợp lệ và chạy thử.</li>
+<li>Cố tình xóa dấu ngoặc hoặc dấu phẩy.</li>
+<li>Dùng cấu trúc xử lý ngoại lệ.</li>
+<li>Bắt riêng lỗi không tìm thấy file.</li>
+<li>Bắt riêng lỗi JSON không hợp lệ.</li>
+<li>Hiển thị thông báo phù hợp.</li>
+</ol></div>
+<div class="warn"><b>Mục tiêu:</b> phân biệt lỗi tệp và lỗi dữ liệu.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 18. Ghi log khi người dùng đăng nhập</h3>
+<p><b>Yêu cầu:</b> Nhập tên người dùng; nếu rỗng thì ghi log lỗi/cảnh báo, nếu hợp lệ thì ghi log thành công.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Kiểm tra dữ liệu đầu vào và ghi log ở mức phù hợp.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Cấu hình file log.</li>
+<li>Nhập tên người dùng.</li>
+<li>Loại khoảng trắng thừa.</li>
+<li>Nếu rỗng, ghi log cảnh báo hoặc lỗi.</li>
+<li>Nếu hợp lệ, ghi log thông tin.</li>
+<li>Mở file log kiểm tra thời gian và nội dung.</li>
+</ol></div>
+<div class="result"><b>Kết quả mong đợi:</b> file log lưu lịch sử mỗi lần chạy.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 19. Quản lý danh sách công việc bằng file TXT</h3>
+<p><b>Yêu cầu:</b> Cho phép thêm một công việc mới vào <code>congviec.txt</code>, sau đó hiển thị toàn bộ danh sách.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Cần ghi nối để không mất dữ liệu cũ, sau đó đọc toàn bộ file.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Nhập tên công việc.</li>
+<li>Kiểm tra không được để trống.</li>
+<li>Mở file ở chế độ ghi nối.</li>
+<li>Thêm công việc vào cuối file.</li>
+<li>Đọc lại toàn bộ file.</li>
+<li>Đánh số thứ tự từng công việc khi hiển thị.</li>
+</ol></div>
+<div class="warn"><b>Lỗi thường gặp:</b> dùng chế độ <code>w</code> sẽ làm mất danh sách cũ.</div>
+</div>
+
+<div class="exercise">
+<h3>Bài 20. Thống kê nhiều file trong một thư mục</h3>
+<p><b>Yêu cầu:</b> Dùng <code>pathlib</code> để thống kê số file TXT, CSV và JSON trong thư mục hiện tại.</p>
+<div class="analysisbox"><b>Phân tích đề:</b> Tìm file theo từng mẫu phần mở rộng và đếm số lượng.</div>
+<div class="guide"><b>Hướng dẫn giải:</b><ol>
+<li>Tạo đối tượng đại diện thư mục hiện tại.</li>
+<li>Tìm tất cả file <code>*.txt</code>.</li>
+<li>Tìm tất cả file <code>*.csv</code>.</li>
+<li>Tìm tất cả file <code>*.json</code>.</li>
+<li>Đếm số lượng từng nhóm.</li>
+<li>In thống kê ra màn hình.</li>
+</ol></div>
+<div class="result"><b>Kết quả mong đợi:</b><pre>TXT: 3 file
+CSV: 2 file
+JSON: 1 file</pre></div>
+<div class="tip"><b>Nâng cao:</b> tính tổng tất cả file và tìm loại file xuất hiện nhiều nhất.</div>
+</div>
+
+<div class="checklist">
+<h3>Tự đánh giá sau 10 bài bổ sung</h3>
+<ol>
+<li>Tự đọc/ghi được file TXT.</li>
+<li>Tự xử lý dữ liệu CSV.</li>
+<li>Tự làm việc với JSON.</li>
+<li>Tự bắt lỗi file và lỗi dữ liệu.</li>
+<li>Tự dùng logging để lưu hoạt động.</li>
+<li>Tự dùng pathlib để thống kê file.</li>
+</ol>
 </div>
 </section>
 
